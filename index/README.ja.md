@@ -168,6 +168,7 @@ WCH-LinkUtility と MounRiver Studio の配布物由来: `link_firmware`（過�
 |---|---|---|
 | `part_number` `series` `family` `package` `flash_bytes` `sram_bytes` `gpio_count` `temperature` `packing` `listed_as` `datasheet` | 識別と主要仕様。比較表と ordering 表を突き合わせたもの | 目録 |
 | `pins` | lead 数 | `packages.pin_count` |
+| `code_flash_total_bytes` | Code FLASH の総量（零等待＋非零等待の領域、バイト）。V20x・V30x・V407・X315 の `flash_bytes` は零等待領域（R0WAIT）だけで、書き込み・読み出しはこの総量まで届く。比較表の `Code FLASH` の行（V30x・V407・X315）か、その注の `480K - R0WAIT`・`224K - R0WAIT`（V203・V208）から読む。datasheet が2つの領域を分けない family と、Code FLASH が全部非零等待の CH32H417（`flash_bytes` がその総量。`DBMODE` で 960K / 480K）は空 | `evidence/product_attributes`（`code_flash_bytes`） |
 | `clock_max` | 系統主頻（`F_MAIN`。無ければ `F_HCLK`→`F_SYSCLK`→`F_CORE` の上限）。条件違いは `/` 併記（`144/192 MHz`） | `operating_conditions`（使った行の確度と根拠） |
 | `vdd_min` `vdd_max` | `V_DD` の包絡（V） | 同上 |
 | `usart` `spi` `i2c` `can` `usb` `adc` `dac` `opa` `cmp` `timers_advanced` `timers_general` `rtc` `ethernet` | 比較表の値**そのまま**（`4`・`1/10`・`√`）。属性の綴りが family で違うので `build_index.py` の `ATTRIBUTE_COLUMNS` で列に寄せる。同じ列に2属性が当たれば `;` | `evidence/product_attributes` |

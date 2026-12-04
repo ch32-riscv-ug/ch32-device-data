@@ -36,11 +36,11 @@ Flash and SRAM list every value the series has; more than one means it varies by
 
 ### CH32V203 product comparison
 
-Only the 35 rows that differ between these 13 products; the other 1 are the same for all of them.
+Only the 36 rows that differ between these 13 products; the other 1 are the same for all of them.
 
 | | [CH32V203&#8203;C6T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C6T6)&#8203;(LQFP48) | [CH32V203&#8203;C6U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C6U6)&#8203;(QFN48X7) | [CH32V203&#8203;C8T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C8T6)&#8203;(LQFP48) | [CH32V203&#8203;C8U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C8U6)&#8203;(QFN48X7) | [CH32V203&#8203;CCT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203CCT6)&#8203;(LQFP48) | [CH32V203&#8203;F6P6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F6P6)&#8203;(TSSOP20) | [CH32V203&#8203;F8P6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F8P6)&#8203;(TSSOP20) | [CH32V203&#8203;F8U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F8U6)&#8203;(QFN20) | [CH32V203&#8203;G6U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203G6U6)&#8203;(QFN28) | [CH32V203&#8203;G8R6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203G8R6)&#8203;(QSOP28) | [CH32V203&#8203;K8T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203K8T6)&#8203;(LQFP32) | [CH32V203&#8203;K8U7](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203K8U7)&#8203;(QFN32) | [CH32V203&#8203;RBT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203RBT6)&#8203;(LQFP64M) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Flash** | 32K | 32K | 64K | 64K | 256K | 32K | 64K | 64K | 32K | 64K | 64K | 64K | 128K |
+| **Flash (zero-wait)** | 32K | 32K | 64K | 64K | 256K | 32K | 64K | 64K | 32K | 64K | 64K | 64K | 128K |
 | **SRAM** | 10K | 10K | 20K | 20K | 32K | 10K | 20K | 20K | 10K | 20K | 20K | 20K | 64K |
 | **GPIO** | 37 | 37 | 37 | 37 | 37 | 16 | 17 | 17 | 24 | 24 | 26 | 31 | 51 |
 | **Temperature** | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..105C | -40..85C |
@@ -70,17 +70,18 @@ Only the 35 rows that differ between these 13 products; the other 1 are the same
 | CPU clock speed | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | - | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz |
 | SPI | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
+| Code FLASH, total (bytes) | 224K | 224K | 224K | 224K | - | 224K | 224K | 224K | 224K | 224K | 224K | 224K | 480K |
 | CAN | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | QSPI | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | Ethernet | - | - | - | - | - | - | - | - | - | - | - | - | 10M |
 | USBFS | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | CPU main frequency | - | - | - | - | 40MHz@Zero-wait; Max: 192MHz@Non-zero wait | - | - | - | - | - | - | - | - |
 
-<details><summary>All 36 rows</summary>
+<details><summary>All 37 rows</summary>
 
 | | [CH32V203&#8203;C6T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C6T6)&#8203;(LQFP48) | [CH32V203&#8203;C6U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C6U6)&#8203;(QFN48X7) | [CH32V203&#8203;C8T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C8T6)&#8203;(LQFP48) | [CH32V203&#8203;C8U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203C8U6)&#8203;(QFN48X7) | [CH32V203&#8203;CCT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203CCT6)&#8203;(LQFP48) | [CH32V203&#8203;F6P6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F6P6)&#8203;(TSSOP20) | [CH32V203&#8203;F8P6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F8P6)&#8203;(TSSOP20) | [CH32V203&#8203;F8U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203F8U6)&#8203;(QFN20) | [CH32V203&#8203;G6U6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203G6U6)&#8203;(QFN28) | [CH32V203&#8203;G8R6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203G8R6)&#8203;(QSOP28) | [CH32V203&#8203;K8T6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203K8T6)&#8203;(LQFP32) | [CH32V203&#8203;K8U7](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203K8U7)&#8203;(QFN32) | [CH32V203&#8203;RBT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V203RBT6)&#8203;(LQFP64M) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Flash** | 32K | 32K | 64K | 64K | 256K | 32K | 64K | 64K | 32K | 64K | 64K | 64K | 128K |
+| **Flash (zero-wait)** | 32K | 32K | 64K | 64K | 256K | 32K | 64K | 64K | 32K | 64K | 64K | 64K | 128K |
 | **SRAM** | 10K | 10K | 20K | 20K | 32K | 10K | 20K | 20K | 10K | 20K | 20K | 20K | 64K |
 | **GPIO** | 37 | 37 | 37 | 37 | 37 | 16 | 17 | 17 | 24 | 24 | 26 | 31 | 51 |
 | **Temperature** | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..85C | -40..105C | -40..85C |
@@ -111,6 +112,7 @@ Only the 35 rows that differ between these 13 products; the other 1 are the same
 | SPI | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | Rated voltage | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V |
 | I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
+| Code FLASH, total (bytes) | 224K | 224K | 224K | 224K | - | 224K | 224K | 224K | 224K | 224K | 224K | 224K | 480K |
 | CAN | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | QSPI | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | Ethernet | - | - | - | - | - | - | - | - | - | - | - | - | 10M |
@@ -121,7 +123,7 @@ Only the 35 rows that differ between these 13 products; the other 1 are the same
 
 ### CH32V208 product comparison
 
-Only the 7 rows that differ between these 4 products; the other 15 are the same for all of them.
+Only the 7 rows that differ between these 4 products; the other 16 are the same for all of them.
 
 | | [CH32V208&#8203;CBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208CBU6)&#8203;(QFN48) | [CH32V208&#8203;GBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208GBU6)&#8203;(QFN28) | [CH32V208&#8203;RBT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208RBT6)&#8203;(LQFP64M) | [CH32V208&#8203;WBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208WBU6)&#8203;(QFN68) |
 |---|---|---|---|---|
@@ -133,11 +135,11 @@ Only the 7 rows that differ between these 4 products; the other 15 are the same 
 | I2C | 2 | 1 | 2 | 2 |
 | Ethernet | - | 10M | 10M | 10M |
 
-<details><summary>All 22 rows</summary>
+<details><summary>All 23 rows</summary>
 
 | | [CH32V208&#8203;CBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208CBU6)&#8203;(QFN48) | [CH32V208&#8203;GBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208GBU6)&#8203;(QFN28) | [CH32V208&#8203;RBT6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208RBT6)&#8203;(LQFP64M) | [CH32V208&#8203;WBU6](https://ch32-riscv-ug.github.io/ch32-device-data/pins.html?chip=CH32V208WBU6)&#8203;(QFN68) |
 |---|---|---|---|---|
-| **Flash** | 128K | 128K | 128K | 128K |
+| **Flash (zero-wait)** | 128K | 128K | 128K | 128K |
 | **SRAM** | 64K | 64K | 64K | 64K |
 | **GPIO** | 35 | 21 | 49 | 53 |
 | **Temperature** | -40..85C | -40..85C | -40..85C | -40..85C |
@@ -159,6 +161,7 @@ Only the 7 rows that differ between these 4 products; the other 15 are the same 
 | Ethernet | - | 10M | 10M | 10M |
 | CPU clock speed | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz |
 | Rated voltage | 3.3V | 3.3V | 3.3V | 3.3V |
+| Code FLASH, total (bytes) | 480K | 480K | 480K | 480K |
 
 </details>
 

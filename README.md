@@ -75,7 +75,7 @@ and the working conventions for the structured-PDF pipeline.
   The distribution's version number (`wchlink.wcfg`) maps to the `major.minor` the probe reports as
   `wcfg = major*10 + minor`, checked against what `tools/read_link_version.py` reads from a probe
   ([docs/link-firmware-survey.ja.md](docs/link-firmware-survey.ja.md), Japanese)
-- `pipeline/build/build_capabilities.py`: the comparison-table attributes (154 spellings, 1,741 rows) as
+- `pipeline/build/build_capabilities.py`: the comparison-table attributes (154 spellings, 1,757 rows) as
   a long "part × capability" index, `index/capabilities.csv`. `index/parts.csv` is wide
   and can hold only 13 of them as columns. The attribute-to-capability mapping is **an exhaustive dictionary**;
   generation fails when an attribute not in it appears (`adc` is a channel count and `adc_unit` a unit count --

@@ -782,6 +782,7 @@ CH32V103R8T6,CH32V103,CH32V103,watchdog,,count,2,2,timer_watchdog_wdt,confirmed,
 CH32V203C6T6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203C6T6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203C6T6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203C6T6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203C6T6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203C6T6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203C6T6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -797,6 +798,7 @@ CH32V203C6T6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203C6U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203C6U6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203C6U6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203C6U6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203C6U6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203C6U6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203C6U6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -812,6 +814,7 @@ CH32V203C6U6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203C8T6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203C8T6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203C8T6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203C8T6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203C8T6,CH32V203,CH32V20x,i2c,,count,2,2,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203C8T6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203C8T6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -827,6 +830,7 @@ CH32V203C8T6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203C8U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203C8U6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203C8U6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203C8U6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203C8U6,CH32V203,CH32V20x,i2c,,count,2,2,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203C8U6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203C8U6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -860,6 +864,7 @@ CH32V203CCT6,CH32V203,CH32V205,watchdog,,text,,2(WWDG+IWDG),timer_watchdog,confi
 CH32V203F6P6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,9@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203F6P6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203F6P6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203F6P6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203F6P6,CH32V203,CH32V20x,opa-cmp,,count,1,1,opa_cmp,confirmed,products:zh+products:en
 CH32V203F6P6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
 CH32V203F6P6,CH32V203,CH32V20x,spi,,count,1,1,communication_interface_spi,confirmed,products:zh+products:en
@@ -872,6 +877,7 @@ CH32V203F6P6,CH32V203,CH32V20x,voltage,,text,,3.3V,rated_voltage,confirmed,produ
 CH32V203F6P6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,confirmed,products:zh+products:en
 CH32V203F8P6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,9@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203F8P6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203F8P6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203F8P6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203F8P6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203F8P6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -885,6 +891,7 @@ CH32V203F8P6,CH32V203,CH32V20x,voltage,,text,,3.3V,rated_voltage,confirmed,produ
 CH32V203F8P6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,9@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203F8U6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -899,6 +906,7 @@ CH32V203F8U6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203G6U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203G6U6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -913,6 +921,7 @@ CH32V203G6U6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203G8R6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203G8R6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203G8R6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203G8R6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203G8R6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203G8R6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203G8R6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -928,6 +937,7 @@ CH32V203G8R6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203K8T6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203K8T6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203K8T6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203K8T6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203K8T6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203K8T6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203K8T6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -942,6 +952,7 @@ CH32V203K8T6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203K8U7,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203K8U7,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203K8U7,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V203K8U7,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203K8U7,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203K8U7,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203K8U7,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -958,6 +969,7 @@ CH32V203RBT6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,16@1,adc_tke
 CH32V203RBT6,CH32V203,CH32V20x,can,,count,1,1,communication_interface_can,confirmed,products:zh+products:en
 CH32V203RBT6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
 CH32V203RBT6,CH32V203,CH32V20x,ethernet,,text,,10M,communication_interface_ethernet,confirmed,products:zh+products:en
+CH32V203RBT6,CH32V203,CH32V20x,flash,,text,,480K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V203RBT6,CH32V203,CH32V20x,i2c,,count,2,2,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203RBT6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203RBT6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -1039,6 +1051,7 @@ CH32V208CBU6,CH32V208,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@1,adc_tke
 CH32V208CBU6,CH32V208,CH32V20x,ble,,marker,,supported,communication_interfaces_ble_5_3,confirmed,products:zh+products:en
 CH32V208CBU6,CH32V208,CH32V20x,can,,count,1,1,communication_interfaces_can,confirmed,products:zh+products:en
 CH32V208CBU6,CH32V208,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
+CH32V208CBU6,CH32V208,CH32V20x,flash,,text,,480K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V208CBU6,CH32V208,CH32V20x,i2c,,count,2,2,communication_interfaces_i2c,confirmed,products:zh+products:en
 CH32V208CBU6,CH32V208,CH32V20x,opa,,count,2,2,opa,confirmed,products:zh+products:en
 CH32V208CBU6,CH32V208,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -1057,6 +1070,7 @@ CH32V208GBU6,CH32V208,CH32V20x,ble,,marker,,supported,communication_interfaces_b
 CH32V208GBU6,CH32V208,CH32V20x,can,,count,1,1,communication_interfaces_can,confirmed,products:zh+products:en
 CH32V208GBU6,CH32V208,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
 CH32V208GBU6,CH32V208,CH32V20x,ethernet,,text,,10M,communication_interfaces_ethernet,confirmed,products:zh+products:en
+CH32V208GBU6,CH32V208,CH32V20x,flash,,text,,480K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V208GBU6,CH32V208,CH32V20x,i2c,,count,1,1,communication_interfaces_i2c,confirmed,products:zh+products:en
 CH32V208GBU6,CH32V208,CH32V20x,opa,,text,,OPA2,opa,confirmed,products:zh+products:en
 CH32V208GBU6,CH32V208,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -1075,6 +1089,7 @@ CH32V208RBT6,CH32V208,CH32V20x,ble,,marker,,supported,communication_interfaces_b
 CH32V208RBT6,CH32V208,CH32V20x,can,,count,1,1,communication_interfaces_can,confirmed,products:zh+products:en
 CH32V208RBT6,CH32V208,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
 CH32V208RBT6,CH32V208,CH32V20x,ethernet,,text,,10M,communication_interfaces_ethernet,confirmed,products:zh+products:en
+CH32V208RBT6,CH32V208,CH32V20x,flash,,text,,480K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V208RBT6,CH32V208,CH32V20x,i2c,,count,2,2,communication_interfaces_i2c,confirmed,products:zh+products:en
 CH32V208RBT6,CH32V208,CH32V20x,opa,,count,2,2,opa,confirmed,products:zh+products:en
 CH32V208RBT6,CH32V208,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
@@ -1093,6 +1108,7 @@ CH32V208WBU6,CH32V208,CH32V20x,ble,,marker,,supported,communication_interfaces_b
 CH32V208WBU6,CH32V208,CH32V20x,can,,count,1,1,communication_interfaces_can,confirmed,products:zh+products:en
 CH32V208WBU6,CH32V208,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
 CH32V208WBU6,CH32V208,CH32V20x,ethernet,,text,,10M,communication_interfaces_ethernet,confirmed,products:zh+products:en
+CH32V208WBU6,CH32V208,CH32V20x,flash,,text,,480K,code_flash_bytes,confirmed,products:zh+products:en
 CH32V208WBU6,CH32V208,CH32V20x,i2c,,count,2,2,communication_interfaces_i2c,confirmed,products:zh+products:en
 CH32V208WBU6,CH32V208,CH32V20x,opa,,count,2,2,opa,confirmed,products:zh+products:en
 CH32V208WBU6,CH32V208,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en

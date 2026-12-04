@@ -434,18 +434,20 @@ ATTRIBUTE_COLUMNS: dict[str, re.Pattern] = {
 # 型番の表。目録の型番の列（識別・主要仕様・ordering・掲載 datasheet）に、ピン数・最大クロック・電源電圧・
 # 比較表の周辺の数を並べる。**値の列ごとに確度と根拠**を持つ（目録の鍵の表の形）。family・listed_as・
 # datasheet は series と目録が決める名前なので確度を持たない。
-PARTS_COLUMNS = ["part_number", "series", "family", "package", "pins", "flash_bytes", "sram_bytes",
+PARTS_COLUMNS = ["part_number", "series", "family", "package", "pins", "flash_bytes",
+                 "code_flash_total_bytes", "sram_bytes",
                  "gpio_count", "clock_max", "vdd_min", "vdd_max", "temperature", "usart", "spi", "i2c",
                  "can", "usb", "adc", "adc_units", "dac", "opa", "cmp", "timers_advanced", "timers_general",
                  "rtc", "ethernet", "packing", "listed_as", "datasheet", "part_number_confidence",
                  "series_confidence", "package_confidence", "pins_confidence", "flash_bytes_confidence",
-                 "sram_bytes_confidence", "gpio_count_confidence", "clock_max_confidence",
+                 "code_flash_total_bytes_confidence", "sram_bytes_confidence", "gpio_count_confidence", "clock_max_confidence",
                  "vdd_min_confidence", "vdd_max_confidence", "temperature_confidence",
                  "usart_confidence", "spi_confidence", "i2c_confidence", "can_confidence",
                  "usb_confidence", "adc_confidence", "adc_units_confidence", "dac_confidence", "opa_confidence",
                  "cmp_confidence", "timers_advanced_confidence", "timers_general_confidence",
                  "rtc_confidence", "ethernet_confidence", "packing_confidence", "part_number_basis",
-                 "series_basis", "package_basis", "pins_basis", "flash_bytes_basis", "sram_bytes_basis",
+                 "series_basis", "package_basis", "pins_basis", "flash_bytes_basis",
+                 "code_flash_total_bytes_basis", "sram_bytes_basis",
                  "gpio_count_basis", "clock_max_basis", "vdd_min_basis", "vdd_max_basis",
                  "temperature_basis", "usart_basis", "spi_basis", "i2c_basis", "can_basis", "usb_basis",
                  "adc_basis", "adc_units_basis", "dac_basis", "opa_basis", "cmp_basis", "timers_advanced_basis",
@@ -493,6 +495,31 @@ def adc_units(stated: list[dict]) -> tuple[str, list[dict]]:
     if used:
         return str(len({ADC_EACH_ATTRIBUTE.match(a["attribute"]).group(1) for a in used})), used
     return "", []
+
+
+# Code FLASH の総量（零等待領域＋非零等待領域）。`flash_bytes` は比較表の `Flash` の列で、
+# 零等待の family（V20x・V30x・V407・X315）では零等待領域 R0WAIT——その外にも書ける・読める
+# flash がある（consumer の ch32rv が書き込みの窓を広げるのに使う。2026-12-04）。総量を言うのは
+#   比較表の `Code FLASH` の列（V30x・V407、X315 は `480K(1)` の注の印つき）
+#   比較表の注の引き算 `480K - R0WAIT`（V203・V208。extract_products が同じ綴りで注ぎ足す）
+# で、どちらも product_attributes の `code_flash_bytes` に入る。零等待と非零等待を分けない
+# family（V003・V103・V205 など）と、Code FLASH が全部非零等待の H417（`flash_bytes` が
+# その総量。DBMODE で 960K / 480K が変わる）は空。
+CODE_FLASH_TOTAL = re.compile(r"^(?P<k>\d+)\s*K(?:B)?\s*(?:[（(]\d+[)）])?$")
+
+
+def code_flash_total(stated: list[dict]) -> tuple[str, list[dict]]:
+    """部品の比較表の行 → (総量のバイト数, 使った行)。
+
+    >>> row = lambda a, v: {"attribute": a, "value": v}
+    >>> code_flash_total([row("code_flash_bytes", "480K(1)")])[0], code_flash_total([row("code_flash_bytes", "224K")])[0]
+    ('491520', '229376')
+    >>> code_flash_total([row("flash_bytes", "64K")])
+    ('', [])
+    """
+    used = [a for a in stated if a["attribute"] == "code_flash_bytes" and CODE_FLASH_TOTAL.match(a["value"])]
+    values = {int(CODE_FLASH_TOTAL.match(a["value"]).group("k")) * 1024 for a in used}
+    return ";".join(str(v) for v in sorted(values)), used
 
 
 def joined_basis(rows: list[dict], column: str = "basis") -> str:
@@ -553,6 +580,10 @@ def parts_rows(products: list[dict], packages: list[dict], attributes: list[dict
             row[column] = ";".join(dict.fromkeys(a["value"] for a in stated))
             row[f"{column}_confidence"] = weakest(*(a["confidence"] for a in stated))
             row[f"{column}_basis"] = joined_basis(stated)
+        total, used = code_flash_total(stated_by[p["part_number"]])
+        row.update(code_flash_total_bytes=total,
+                   code_flash_total_bytes_confidence=weakest(*(a["confidence"] for a in used)),
+                   code_flash_total_bytes_basis=joined_basis(used))
         units, used = adc_units(stated_by[p["part_number"]])
         row.update(adc_units=units, adc_units_confidence=weakest(*(a["confidence"] for a in used)),
                    adc_units_basis=joined_basis(used))

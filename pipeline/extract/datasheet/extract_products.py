@@ -90,6 +90,87 @@ ZERO_WAIT = {
 ZERO_WAIT_LABEL = {"zh": "零等待Code FLASH（字节）", "en": "Zero-wait Code FLASH (bytes)"}
 
 
+# 逆向きの family もある。CH32V203/V208 の比較表は `Flash（字节）` が零等待領域
+# （R0WAIT）で、**総量の列が無く**、脚注が非零等待領域を総量からの引き算で書く:
+#
+#     注：1.闪存字节表示的是零等待运行区域R0WAIT，非零等待区域对于V203RB型号是480K - R0WAIT，
+#           对于其它V203型号是224K - R0WAIT。
+#     Note: 1. ... The non-zero-wait area is 480K - R0WAIT for the V203RB model and
+#           224K - R0WAIT for other V203 models.
+#     Note: 1. ... For the V208 series, non-zero-wait area is (480K-R0WAIT).
+#
+# 引かれる側の数（480K・224K）が Code FLASH の総量（零等待＋非零等待）。CH32V303 などの
+# 比較表が `Code FLASH（字节）` の列で書く量と同じなので、同じラベルで注ぎ足す
+# （build_tables では `flash` に負けて product_attributes の `code_flash_bytes` に落ちる）。
+# consumer（ch32rv）が書き込みの窓を零等待の外まで広げるのに使う（2026-12-04）。
+# 型番の名指しは `V203RB`（その型番の接頭辞）・`其它V203`／`other V203`（同じ series の残り）・
+# `V208`（series 全体）。CH32V20x_30x の注（`256K FLASH+64K SRAM的产品支持（480K-R0WAIT）`）は
+# 型番を名指さないので読まない——その family の総量は表の列にある。
+# PDF の本文では下付きの `0WAIT` が次の行へずれ、`480K - R ，对于` / `480K - R for` と読める。
+R0WAIT = r"R(?:\s*0\s*WAIT)?(?![A-Za-z0-9])"
+NONZERO_TOTAL = {
+    "zh": [re.compile(r"(?:对于|于)\s*(?P<other>其它|其他)?\s*(?P<model>V\d{3}[A-Z0-9]*)\s*"
+                      r"(?:型号|系列)\s*是\s*[（(]?\s*(?P<total>\d+)\s*K\s*-\s*" + R0WAIT)],
+    "en": [re.compile(r"(?P<total>\d+)\s*K\s*-\s*" + R0WAIT + r"\s*\)?\s+for\s+(?:the\s+)?(?P<other>other\s+)?"
+                      r"(?P<model>V\d{3}[A-Z0-9]*)\s+(?:models?|series)", re.IGNORECASE),
+           re.compile(r"for\s+the\s+(?P<other>)(?P<model>V\d{3}[A-Z0-9]*)\s+(?:models?|series)\s*,?\s*"
+                      r"non-zero-wait\s+area\s+is\s*[（(]?\s*(?P<total>\d+)\s*K\s*-\s*" + R0WAIT,
+                      re.IGNORECASE)],
+}
+TOTAL_LABEL = {"zh": "Code FLASH（字节）", "en": "Code FLASH (bytes)"}
+
+
+def read_nonzero_totals(pages, lang: str) -> tuple[int, list[tuple[str, bool, str]]] | None:
+    """(page_no, [(型番の接頭辞, 残り扱いか, "480K"), ...]) — 脚注が言う Code FLASH の総量。
+
+    文は折り返して数行に割れるので、ページの本文を空白で繋いで読む。下付きの `0WAIT` は
+    次の行へずれて文の途中（`对于 0WAIT 0WAIT 其它V203`・`is 0WAIT (480K-R )`）に入るので、
+    単独の `0WAIT` は除いてから読む。
+
+    >>> zh = [{"number": 7, "text": "注：1.闪存字节表示的是零等待运行区域R0WAIT，非零等待区域对于V203RB型号是480K - R0WAIT，对于\\n其它V203型号是224K - R0WAIT。"}]
+    >>> read_nonzero_totals(zh, "zh")
+    (7, [('CH32V203RB', False, '480K'), ('CH32V203', True, '224K')])
+    >>> en = [{"number": 7, "text": "The non-zero-wait area is\\n480K - R0WAIT for the V203RB model and 224K - R0WAIT for other V203 models."}]
+    >>> read_nonzero_totals(en, "en")
+    (7, [('CH32V203RB', False, '480K'), ('CH32V203', True, '224K')])
+    >>> read_nonzero_totals([{"number": 6, "text": "For the V208 series, non-zero-wait area is\\n(480K-R0WAIT)."}], "en")
+    (6, [('CH32V208', False, '480K')])
+    >>> read_nonzero_totals([{"number": 6, "text": "非零等待区域于V208型号是480K- R0WAIT"}], "zh")
+    (6, [('CH32V208', False, '480K')])
+    >>> read_nonzero_totals([{"number": 4, "text": "非零等待区域对于V203RB型号是480K - R ，对于\\n0WAIT 0WAIT\\n其它V203型号是224K - R 。"}], "zh")
+    (4, [('CH32V203RB', False, '480K'), ('CH32V203', True, '224K')])
+    >>> read_nonzero_totals([{"number": 6, "text": "For the V208 series, non-zero-wait area is\\n0WAIT\\n(480K-R )."}], "en")
+    (6, [('CH32V208', False, '480K')])
+    >>> read_nonzero_totals([{"number": 7, "text": "256K FLASH+64K SRAM的产品支持（480K-R0WAIT）字节"}], "zh") is None
+    True
+    """
+    for page in pages[:MAX_PAGES]:
+        text = " ".join((page.get("text") or "").split())
+        text = re.sub(r"(?<![A-Za-z0-9])0WAIT(?![A-Za-z0-9])\s*", "", text)
+        found = []
+        for pattern in NONZERO_TOTAL[lang]:
+            for m in pattern.finditer(text):
+                found.append((m.start(), f"CH32{m.group('model').upper()}", bool(m.group("other")),
+                              f"{m.group('total')}K"))
+        if found:
+            return page["number"], [f[1:] for f in sorted(found)]
+    return None
+
+
+def nonzero_total_for(part: str, totals: list[tuple[str, bool, str]]) -> str:
+    """型番に当たる総量。名指しの接頭辞が先、`其它`／`other` はその series の残り。
+
+    >>> t = [("CH32V203RB", False, "480K"), ("CH32V203", True, "224K")]
+    >>> nonzero_total_for("CH32V203RBT6", t), nonzero_total_for("CH32V203C8T6", t), nonzero_total_for("CH32V208WBU6", t)
+    ('480K', '224K', '')
+    """
+    named = [(p, v) for p, other, v in totals if not other and part.startswith(p)]
+    if named:
+        return max(named, key=lambda x: len(x[0]))[1]
+    rest = [(p, v) for p, other, v in totals if other and part.startswith(p)]
+    return max(rest, key=lambda x: len(x[0]))[1] if rest else ""
+
+
 def read_zero_wait(pages, lang: str) -> tuple[int, str] | None:
     """(page_no, "192K") — 脚注が言う零等待領域。無ければ None。
 
@@ -605,6 +686,15 @@ def extract(source) -> tuple[list[dict], list[str]]:
         notes.append(f"零等待領域は脚注にある（p.{page_no}）: {value}")
         for product in products:
             product["attributes"][ZERO_WAIT_LABEL[lang]] = value
+    totals = read_nonzero_totals(pages, lang)
+    if totals:
+        page_no, named = totals
+        notes.append(f"Code FLASH の総量は脚注にある（p.{page_no}）: "
+                     + ", ".join(f"{'その他の' if other else ''}{p}={v}" for p, other, v in named))
+        for product in products:
+            value = nonzero_total_for(product["part_number"], named)
+            if value:
+                product["attributes"].setdefault(TOTAL_LABEL[lang], value)
     return products, notes
 
 
