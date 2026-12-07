@@ -1,5 +1,5 @@
 {
-  "_comment": "Part numbers WCH ships silicon for but has not put in a datasheet comparison table, measured on the physical part and reported by the ArduinoCore-CH32 consumer (worklist F-76). pipeline/build/build_tables.py folds these in as the basis `silicon:wch-linke`. This file NEVER creates a row on its own: a row appears only when a WCH document (today: an EVT project file) also names the part, so what is recorded here corroborates values, it does not invent parts.",
+  "_comment": "Part numbers WCH ships silicon for but has not put in a datasheet comparison table, measured on the physical part and reported by the ArduinoCore-CH32 consumer (worklist F-76). pipeline/build/build_tables.py folds these in as the basis `silicon:wch-linke`. This file NEVER creates a row on its own: a row appears only when a WCH document (today: an EVT project file) also names the part (or the user has made a recorded exception in curated/parts-declared.json), so what is recorded here corroborates values, it does not invent parts.",
   "verified": "2026-09-16",
   "method": "chip ID, flash size and UID read over WCH-LinkE from the official evaluation board, while generating boards.txt for ArduinoCore-CH32",
   "measured": {
@@ -10,6 +10,12 @@
       "chip_id_dont_care_bits": "[7:4]",
       "flash_bytes": 63488,
       "uid": "f799abcd5fc7bc61"
+    },
+    "CH32V006F8U6": {
+      "board": "WeAct CH32V006F8U6 CoreBoard (bench v006f8u6-407f)",
+      "chip_id": "0x00620620",
+      "chip_id_dont_care_bits": "[7:4]",
+      "reported": "2026-12-08 by the ch32rv [core] session"
     }
   }
 }

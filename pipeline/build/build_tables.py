@@ -672,6 +672,20 @@ def load_measured_parts() -> dict[str, dict]:
     return json.loads(path.read_text(encoding="utf-8")).get("measured", {})
 
 
+def load_declared_parts() -> dict[str, dict]:
+    """curated/parts-declared.json — WCH の資料が名乗らないが、**ユーザーの判断で例外として**
+    足す型番（2026-12-08、`CH32V006F8U6`）。
+
+    行の作り方は EVT だけが名乗る型番と同じ（`evt_only_rows`）で、値はすべて温度グレードの
+    兄弟から来る。違うのは型番の根拠だけ——`evt:project` の代わりに、名乗っている者
+    （`named_by`。WeAct の販売名なら `listing:weact`）と `manual:user`。
+    """
+    path = REPO / "curated" / "parts-declared.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("declared", {})
+
+
 def temp_grade_sibling(part: str, rows: list[dict]) -> dict | None:
     """末尾の温度グレードの桁だけが違う、正本の行。
 
@@ -693,7 +707,8 @@ def temp_grade_sibling(part: str, rows: list[dict]) -> dict | None:
 
 
 def evt_only_rows(rows: list[dict], declared: dict[str, list[str]],
-                  measured: dict[str, dict]) -> list[dict]:
+                  measured: dict[str, dict],
+                  named_by: dict[str, list[str]] | None = None) -> list[dict]:
     """資料の比較表・订购情報に無く、**EVT だけが名乗る**型番の行（F-76）。
 
     `CH32V006K8U6` がこれ——`CH32V006EVT.ZIP` の `wui_demo.wvproj` と `.template` が
@@ -704,7 +719,11 @@ def evt_only_rows(rows: list[dict], declared: dict[str, list[str]],
     他の列はその兄弟から来る（`temp_grade_sibling`）。兄弟が無いものは報告して
     捨てる——`CH32V307RVT6` は10以上の `.template` が名乗るが資料のどこにも無く、
     `CH32V307RCT6` とは容量の字が違うので EVT 側の誤記と見るほうが素直。
+
+    `named_by` は型番の根拠の差し替え（既定は `evt:project`）。curated/parts-declared.json の
+    例外の型番がこれを使う。
     """
+    named_by = named_by or {}
     known = {r["part_number"] for r in rows}
     out: list[dict] = []
     for part in sorted(declared):
@@ -719,8 +738,8 @@ def evt_only_rows(rows: list[dict], declared: dict[str, list[str]],
         row = {"part_number": part, "family": sibling["family"],
                "datasheet": sibling["datasheet"], "listed_as": ""}
         judge_field(row, "part_number",
-                    [("evt:project", part),
-                     ("silicon:wch-linke", part if fact else None)])
+                    [(tag, part) for tag in named_by.get(part, ["evt:project"])]
+                    + [("silicon:wch-linke", part if fact else None)])
         row["part_number"] = part
         m = SERIES.match(part)
         judge_field(row, "series", [("rule:part-number-structure", m.group(1) if m else None)])
@@ -768,7 +787,14 @@ def main() -> int:
         return 1
     # 資料の表に無く EVT だけが名乗る型番（F-76）。属性・封装の証拠は持たないので、
     # それらを畳む `attribute_rows`/`package_rows` より前に足しても何も足さない。
-    rows.extend(evt_only_rows(rows, evt_part_numbers(), load_measured_parts()))
+    # ユーザーの判断で例外として足す型番（curated/parts-declared.json）も同じ道で作る。
+    named = evt_part_numbers()
+    named_by: dict[str, list[str]] = {}
+    for part, fact in load_declared_parts().items():
+        tags = (["evt:project"] if part in named else []) + [fact["named_by"], "manual:user"]
+        named.setdefault(part, ["curated/parts-declared.json"])
+        named_by[part] = tags
+    rows.extend(evt_only_rows(rows, named, load_measured_parts(), named_by))
     # Rows sort by the row's identity -- part number alone is not guaranteed
     # unique (one model can appear in several datasheets), so the full key keeps
     # regeneration and later insertions reproducible with no tie left to chance.

@@ -1,0 +1,13 @@
+{
+  "_comment": "Part numbers no WCH document names, added as a deliberate exception on the user's explicit decision. catalog/README says a row is created only when some WCH document names the part; each entry here records who names it instead and why the exception was made. pipeline/build/build_tables.py adds the row the same way as an EVT-only part (worklist F-76): every value comes from the temperature-grade sibling (rule:pn-temp-grade-sibling), and the part number's basis is `named_by` + `manual:user`.",
+  "declared": {
+    "CH32V006F8U6": {
+      "named_by": "listing:weact",
+      "listing": "WeAct Studio \"CH32V006F8U6 CoreBoard\" (the board's sales name and the chip marking)",
+      "sibling": "CH32V006F8U7",
+      "decided": "2026-12-08",
+      "decided_by": "user (relayed by the ch32rv [core] session and confirmed directly in the ch32-device-data session)",
+      "reason": "The part is sold as CH32V006F8U6; the user does not want it written as F8U7. WCH documents name only CH32V006F8U7 (datasheet comparison and ordering tables, the WCH product list) and the grade-less CH32V006F8U (EVT ch32v00X_dbgmcu.c `CH32V006F8U-0x006206x0`, ch32v00X_gpio.c `case 0x00620600: //CH32V006F8U`). The bench chip reads chip ID 0x00620620, which fits that F8U ID."
+    }
+  }
+}

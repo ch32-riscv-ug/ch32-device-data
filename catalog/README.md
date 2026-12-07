@@ -44,6 +44,15 @@ on every other column; the one pair that does not (`CH32M030C8U3`/`C8U7`) has `3
 not a grade, so the rule requires both digits to be grades. A row is never created from silicon alone: some WCH
 document must name the part first.
 
+**One exception, by the user's decision: `CH32V006F8U6`** (2026-12-08). No WCH document names it -- the
+datasheet and WCH's product list print only `F8U7`, and the EVT writes the grade-less `CH32V006F8U`
+(`CH32V006F8U-0x006206x0`) -- but it is sold under that name (WeAct Studio's "CH32V006F8U6 CoreBoard") and the
+user chose not to have it written as `F8U7`. The bench chip reads chip ID `0x00620620`, which fits the EVT's F8U
+ID. Its row is built like `K8U6`, from the sibling `F8U7` (`rule:pn-temp-grade-sibling`, temperature from the
+grade digit), and `part_number_basis` says who named it: `listing:weact+manual:user+silicon:wch-linke`. The
+decision and its reason are recorded in `curated/parts-declared.json`; a further exception goes there too, and only
+on the user's explicit decision.
+
 `flash_bytes` is **the region that executes with zero wait** (the amount that goes into `FLASH` in the linker script).
 The CH32V303/305/307 datasheets have "Code FLASH（字节）480K" and "Flash（字节）256K" in
 separate columns; the former is the whole program flash on the die, the latter is the zero-wait region.

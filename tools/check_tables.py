@@ -107,7 +107,8 @@ def build_index_grid(basis: str) -> str | None:
 # 増減はどちらも異常——増えれば結合セルの読み違い、減れば pad の取りこぼし。
 # 内訳は kind の組で持つ。gpio どうしなら内部短絡、power どうしなら同じ節点。
 KNOWN_SHARED_LEADS = {
-    ("gpio", "gpio"): 65,
+    # 66: CH32V006F8U6（2026-12-08、ユーザーの判断の例外）が兄弟 F8U7 の lead 1 の組を持つ。
+    ("gpio", "gpio"): 66,
     ("gpio", "other"): 15,
     ("power", "power"): 12,
     ("gpio", "gpio", "gpio"): 2,

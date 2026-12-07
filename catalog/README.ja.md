@@ -43,6 +43,14 @@ CH32V005/V006/V007 の型番を名乗るのはこの1つだけ）・EVT の devi
 （`CH32M030C8U3`/`C8U7`）の `3` はグレードではなく封装の変種——だから規則は両方の桁がグレードで
 あることを条件にします。実機だけでは行を作りません。WCH の資料がその型番を名乗っていることが先です。
 
+**例外が1つあります（ユーザーの判断）: `CH32V006F8U6`**（2026-12-08）。WCH の資料はこの型番を名乗りません——
+datasheet と WCH の型番の一覧は `F8U7` だけ、EVT は温度の桁の無い `CH32V006F8U`（`CH32V006F8U-0x006206x0`）を
+書きます。ただ、この名前で売られていて（WeAct Studio の「CH32V006F8U6 CoreBoard」）、ユーザーは `F8U7` と
+書かないことを選びました。ベンチの石は chip ID `0x00620620` を読み、EVT の F8U の ID に合います。行は `K8U6` と
+同じく兄弟の `F8U7` から作り（`rule:pn-temp-grade-sibling`、温度はグレードの桁から）、`part_number_basis` に
+名乗った者を書きます: `listing:weact+manual:user+silicon:wch-linke`。判断と理由は
+`curated/parts-declared.json` に記録しています。次の例外もそこに書き、ユーザーがはっきり決めたときだけ足します。
+
 `flash_bytes`は**零等待で実行できる領域**（linker scriptの`FLASH`に入る量）です。
 CH32V303/305/307のdatasheetは「Code FLASH（字节）480K」と「Flash（字节）256K」を
 別の列で持っていて、前者はdie上のprogram flash全体、後者が零等待領域です。
