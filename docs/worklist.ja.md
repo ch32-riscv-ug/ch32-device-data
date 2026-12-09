@@ -1919,6 +1919,7 @@ ArduinoCore-CH32RV の [core] セッションから受領した。根拠は同 r
   `flash_bytes` の 63,488 と合う。
 - **V103R8T6（64K）・H417QEU6（960K）は、容量の先を読むと先頭（0x08000000）の写しが見える**。
 - 残りの系列（V003 16K・V205RC 256K・L103C8 64K）も表の容量で終わった。
+- **測った12台と、消す・書く・読み直すが通った最後の単位**（[core] の追記、2026-12-09）: CH32V003F4P6（15K）・CH32V006K8U6（61K）・CH32V103R8T6（63K）・CH32V203C8T6（220K）・CH32V205RCT6（252K）・CH32V307VCT6（476K）・CH32V407WEU6（988K）・CH32X035C8T6（61K）・CH32X315MCU6（476K）・CH32L103C8T6（63K）・CH32H417QEU6（952K、8K 単位）・CH32M030G8R7（63K）。根拠が push されたら、この12型番を `curated/device-ids-measured.json` の `flash_verified` に足す（今は M030・V407 だけ）。表に無い CH32V003F4P6・CH32V203C8T6・CH32L103C8T6 は、エントリから足す。
 - まとめ: zero-wait の境目はリンクの大きさ（比較表の Flash）と同じだった。ESIG の FLACAP は、V307（288K）・
   V407（576K）・M030（16K）・X315（読めない）の4系列で、容量とも境目とも合わない。
 
