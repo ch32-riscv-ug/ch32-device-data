@@ -59,6 +59,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -290,6 +291,53 @@ def matches_nominal_pair(product: dict, combinations: set[tuple[int, int]]) -> b
             int(product['sram_bytes'] or 0)) in combinations
 
 
+def bits_of(word: int, span: str) -> str:
+    """`[hi:lo]` の桁を、上の桁から文字列で。
+
+    >>> bits_of(0x03fffefe, "[8:8]"), bits_of(0x03fffefe, "[9:9]")
+    ('0', '1')
+    """
+    hi, lo = (int(x) for x in span.strip("[]").split(":"))
+    return "".join(str(word >> b & 1) for b in range(hi, lo - 1, -1))
+
+
+def code_for(bits: str, values: dict[str, tuple[int, int]]) -> int | None:
+    """符号（`1xx` の x は何でもよい）に当たる組の CODE の大きさ。"""
+    for value, (code, _sram) in values.items():
+        if len(value) == len(bits) and all(v in ("x", b) for v, b in zip(value, bits)):
+            return code
+    return None
+
+
+def settle_by_zero_wait(disputed: tuple[str, str], values: dict, targets: list[str],
+                        notes: list[str]) -> list[str]:
+    """RM と EVT header が FLASH_OBR の位置を違って書くとき、実測で決める。
+    `curated/flash-measured.json` の `zero_wait` に、適用先の型番で読む速さが変わる位置
+    （zero-wait の終わり）と、同じ型番の FLASH_OBR がある場合だけ。RM の位置で読んだ
+    CODE が測った終わりと合い、EVT の位置で読むと合わないときに、足す basis の項を返す。
+    合わない・決まらないときは空（conflict のまま）。"""
+    flash = json.loads((paths.CURATED / "flash-measured.json").read_text(encoding="utf-8"))
+    rm_bits, header_bits = disputed
+    for part in targets:
+        measured = flash["zero_wait"].get(part)
+        if not measured:
+            continue
+        word = int(measured["obr"], 16)
+        end = measured["end_kib"] * 1024
+        by_rm = code_for(bits_of(word, rm_bits), values)
+        by_header = code_for(bits_of(word, header_bits), values)
+        if by_rm == end and by_header != end:
+            speed = flash["records"][measured["record"]]
+            obr = flash["records"][measured["obr_record"]]
+            return [f"measured:{speed['by']}({speed['evidence'].split('/', 1)[1]}, "
+                    f"{part} zero-wait end {measured['end_kib']}K)",
+                    f"obr-readback:{obr['by']}({obr['evidence'].split('/', 1)[1]}, "
+                    f"{part} FLASH_OBR={measured['obr']})"]
+        notes.append(f"{part}: 測った zero-wait の終わり {measured['end_kib']}K で "
+                     f"FLASH_OBR の位置が決まらない（RM {rm_bits}→{by_rm}、EVT {header_bits}→{by_header}）")
+    return []
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--mirrors", type=Path, default=paths.MIRRORS)
@@ -397,6 +445,7 @@ def main() -> int:
             confidence = "confirmed" if len(entry["langs"]) > 1 else "reference"
             basis = [f"rm:{document}:{lang}(p.{page})"
                      for lang, page in sorted(entry["page"].items())]
+            disputed = None
             if field_span:
                 stated = field_span[0] - field_span[1] + 1
                 header_bits = f"[{field_span[0]}:{field_span[1]}]"
@@ -411,6 +460,7 @@ def main() -> int:
                         + " が区別できない）")
                 elif obr_bits and obr_bits != header_bits:
                     confidence, dissent = "conflict", True
+                    disputed = (obr_bits, header_bits)
                     notes.append(
                         f"{family}: EVT header の FLASH_OBR フィールドは "
                         f"[{field_span[0]}:{field_span[1]}] だが、RM は {obr_bits} と書く")
@@ -433,6 +483,11 @@ def main() -> int:
                 notes.append(f"{family}: 適用先を決められない組がある "
                              f"({', '.join(sorted(entry['applies'])) or '記載なし'})")
                 continue
+            if disputed:
+                settled = settle_by_zero_wait(disputed, entry["values"], targets, notes)
+                if settled:
+                    confidence = "confirmed"
+                    basis.extend(settled)
             for part in targets:
                 product = by_part[part]
                 default_ram = int(product["sram_bytes"] or 0)

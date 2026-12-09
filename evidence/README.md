@@ -698,7 +698,7 @@ match the EVT; three parts without EVT support and four duplicate V003 rows went
 
 Documented entries are `reference`; matching memory and AttachChip measurements
 from `curated/device-ids-measured.json` make a row `confirmed`, with
-`id_source=memory`. This verifies identity, not flash programming -- only rows with a ch32rv record of a matching erase, program and readback on that part (`flash_verified` in `curated/device-ids-measured.json`) say "flash programming verified" in `note` and add `flash:ch32rv(...)` to `basis` (2026-10-22: CH32M030G8R7 and CH32V407WEU6 over an OEP probe, 1-wire SWIO; the same record appears in the `basis` of the M030/V407 rows of `flash_program_method` as `measured:ch32rv(...)`).
+`id_source=memory`. This verifies identity, not flash programming -- only rows with a consumer's record of a matching erase, program and readback on that part (`programmed` in `curated/flash-measured.json`) say "flash programming verified" in `note` and add `flash:<who>(...)` to `basis` (2026-10-22: ch32rv, CH32M030G8R7 and CH32V407WEU6 over an OEP probe, 1-wire SWIO; 2026-12-09: ArduinoCore-CH32RV, 12 parts erased and programmed from a sketch and read back over the probe). The record also applies to rows whose ID was not measured. The same records appear in the `basis` of the matching families' rows of `flash_program_method` as `measured:<who>(...)`.
 `dont_care_bits` remains `[7:4]`.
 100 of the 106 catalog parts have an ID; the missing parts are CH32M007K8U7,
 CH32V103C6T6, CH32V103C8U6, CH32V203C6U6, CH32V203F6P6 and CH32X035D8U6 (no ID in the EVT, or ambiguous because it gives several).
@@ -793,10 +793,12 @@ The write destination and the read source are held in separate columns -- `optio
 the position within the USER byte at `0x1FFFF800` (write side), `obr_bits` the position within `FLASH_OBR`
 (read side).
 
-**Every row is `conflict`.** The Chinese RM writes `RAM_CODE_MOD[2:0]` as `[9:7]`, the English one
+**The CH32V20x and CH32V30x rows are `conflict`.** The Chinese RM writes `RAM_CODE_MOD[2:0]` as `[9:7]`, the English one
 writes `SRAM_CODE_MODE` as `[9:8]`, and the EVT header has the same 2-bit mask as the latter.
 Since there are 5 combinations, 3 bits are required (with 2 bits `110` and `111` would be the same value),
 so the Chinese edition is right; both are kept in `basis`.
+
+**The CH32V407 rows are `confirmed` by measurement** (2026-12-09). The RM puts the bit at `[8:8]` of `FLASH_OBR`, the EVT header at `[9:9]`. On a CH32V407WEU6 the reading speed changes at 512K (3.5 clocks a word below, 19.4 above: the end of the zero-wait area), and the same part reads `FLASH_OBR` as `0x03fffefe` (bit 8 = 0, bit 9 = 1). Read at the RM's position that is 512K of CODE, at the EVT's position 576K, so the RM's position, which matches the measured end, is taken; the EVT position stays in `basis` as `!evt(...)`. The measurements are in `zero_wait` of `curated/flash-measured.json`; a row turns `confirmed` only when exactly one of the two positions gives the measured size (`extract_memory.settle_by_zero_wait`).
 
 ### `interrupts.csv`
 

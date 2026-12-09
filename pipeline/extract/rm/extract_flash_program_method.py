@@ -232,17 +232,19 @@ def main() -> int:
                                 "BER32", "BER64", "PAGE_BER32", "PAGE_BER64"):
                 ctlr_names.setdefault(row["family"], []).append(row["field"])
 
-    # 実機で erase+program+readback が通った型番（ch32rv。curated/device-ids-measured.json の
-    # `flash_verified`）。手順の確度は資料の突き合わせで決まっているので変えず、basis に
-    # 実機の裏付けとして足す（M030 の buffered 64bit、V407 の direct/PG_STRT。2026-10-22）。
+    # 実機で erase+program+readback が通った型番（curated/flash-measured.json の `programmed`）。
+    # 手順の確度は資料の突き合わせで決まっているので変えず、basis に実機の裏付けとして足す
+    # （M030 の buffered 64bit、V407 の direct/PG_STRT。2026-10-22。2026-12-09 に 12 型番）。
     with paths.table("products").open(newline="", encoding="utf-8") as f:
         family_of = {r["part_number"]: r["family"] for r in csv.DictReader(f)}
     flashed: dict[str, list[str]] = {}
-    measured = json.loads((paths.CURATED / "device-ids-measured.json").read_text(encoding="utf-8"))
-    for part, m in sorted(measured["measured"].items()):
-        if m.get("flash_verified"):
+    measured = json.loads((paths.CURATED / "flash-measured.json").read_text(encoding="utf-8"))
+    for part, records in sorted(measured["programmed"].items()):
+        for name in records:
+            record = measured["records"][name]
+            evidence = record["evidence"].split("/", 1)[1]
             flashed.setdefault(family_of[part], []).append(
-                f"measured:ch32rv({m['flash_verified'].removeprefix('ch32rv/')}, {part})")
+                f"measured:{record['by']}({evidence}, {part})")
 
     rows: list[dict] = []
     notes: list[str] = []

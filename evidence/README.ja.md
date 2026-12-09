@@ -676,7 +676,7 @@ R-28——chip IDによるtarget自動判定）。一次資料はEVTの`DBGMCU_G
 
 資料による登録は`reference`。`curated/device-ids-measured.json`のmemoryと
 AttachChip実測に一致した行のみ`confirmed`、`id_source=memory`にする。
-ID確認はflash書き込み検証を意味しない——ch32rv が erase・program・readback をその型番で通した記録（`curated/device-ids-measured.json`の`flash_verified`）がある行だけ`note`を「flash programming verified」にし、`basis`に`flash:ch32rv(...)`を足す（2026-10-22: CH32M030G8R7・CH32V407WEU6、OEP probe の1線SWIO。同じ記録は`flash_program_method`の M030/V407 行の`basis`にも`measured:ch32rv(...)`として入る）。`dont_care_bits`は`[7:4]`。
+ID確認はflash書き込み検証を意味しない——consumer が erase・program・readback をその型番で通した記録（`curated/flash-measured.json`の`programmed`）がある行だけ`note`を「flash programming verified」にし、`basis`に`flash:<誰>(...)`を足す（2026-10-22: ch32rv、CH32M030G8R7・CH32V407WEU6、OEP probe の1線SWIO。2026-12-09: ArduinoCore-CH32RV、12型番をスケッチから消して書き、プローブで読み直した）。IDを測っていない行にも付く。同じ記録は`flash_program_method`の該当familyの行の`basis`にも`measured:<誰>(...)`として入る。`dont_care_bits`は`[7:4]`。
 106型番のうち100型番を収載。未登録はCH32M007K8U7・CH32V103C6T6・CH32V103C8U6・CH32V203C6U6・CH32V203F6P6・CH32X035D8U6の6型番（EVTにIDが無いか、複数IDで曖昧）。
 **1型番1行を保つ**——consumer の ch32rv は型番をキーに読む（2行目が黙って上書きされ、
 もう片方の ID のチップを誤って拒否する）。1型番に複数 ID を載せる形にするときは、先に ch32rv へ知らせる（2026-10-14 合意）。兄弟の封装から ID を推測しない。
@@ -768,10 +768,12 @@ CH32V407   576K+136K ×7  512K+200K ×1
 `0x1FFFF800`のUSERバイトの中の位置（書く側）、`obr_bits`が`FLASH_OBR`の中の
 位置（読む側）。
 
-**全行`conflict`です。** 中文版RMは`RAM_CODE_MOD[2:0]`を`[9:7]`、English版は
+**CH32V20x・CH32V30xの行は`conflict`です。** 中文版RMは`RAM_CODE_MOD[2:0]`を`[9:7]`、English版は
 `SRAM_CODE_MODE`を`[9:8]`と書き、EVT headerは後者と同じ2bitマスクを持ちます。
 組合せが5通りある以上3bit要る（2bitでは`110`と`111`が同じ値になる）ので
 中文版が正しく、`basis`に両方を残しています。
+
+**CH32V407の行は実測で`confirmed`です**（2026-12-09）。RMは`FLASH_OBR`の位置を`[8:8]`、EVT headerは`[9:9]`と書きます。CH32V407WEU6で読む速さが変わる位置（zero-waitの終わり）は512Kでした（1語あたり3.5クロックから19.4クロックに変わる）。同じ型番の`FLASH_OBR`は`0x03fffefe`（bit8=0・bit9=1）です。RMの位置で読むと512K CODE、EVTの位置で読むと576K CODEなので、測った終わりと合うRMを採りました。EVTの位置は`!evt(...)`として`basis`に残します。実測は`curated/flash-measured.json`の`zero_wait`にあり、片方の位置だけが測った値と合うときに限って`confirmed`にします（`extract_memory.settle_by_zero_wait`）。
 
 ### `interrupts.csv`
 

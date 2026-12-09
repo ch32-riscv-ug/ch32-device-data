@@ -128,9 +128,7 @@ def confirm_measurements(rows: list[dict]) -> None:
             continue
         row["confidence"] = "confirmed"
         row["id_source"] = "memory"
-        # ID が読めたことは書き込めることを意味しない。ch32rv が erase+program+readback を
-        # その型番で通した記録（`flash_verified`）がある行だけ verified と書く。
-        flashed = measurement.get("flash_verified")
+        flashed = flash_records(pn)
         row["note"] = (("AttachChip and memory IDs agree" if "attach_id" in measurement
                         else "memory ID read")
                        + "; flash programming "
@@ -139,8 +137,33 @@ def confirm_measurements(rows: list[dict]) -> None:
                        + (f"; {measurement['remark']}" if measurement.get("remark") else ""))
         if tag not in row["basis"].split("+"):
             row["basis"] += f"+{tag}"
-        if flashed and f"flash:ch32rv({flashed})" not in row["basis"].split("+"):
-            row["basis"] += f"+flash:ch32rv({flashed})"
+
+
+def flash_records(part: str) -> dict:
+    """その型番で erase+program+readback が通った記録（`curated/flash-measured.json`）。"""
+    flash = json.loads((paths.CURATED / "flash-measured.json").read_text())
+    return {name: flash["records"][name] for name in flash["programmed"].get(part, {})}
+
+
+def confirm_flash(rows: list[dict]) -> None:
+    """ID が読めたことは書き込めることを意味しない。erase+program+readback を
+    その型番で通した記録がある行だけ verified と書き、basis に `flash:<誰>(...)` を足す。
+    ID を実測した行の note は `confirm_measurements` が書く。ID を測っていない行
+    （資料だけ）にも記録があれば note に書く（ID の確度は変えない）。"""
+    flash = json.loads((paths.CURATED / "flash-measured.json").read_text())
+    by_part = {r["part_number"]: r for r in rows}
+    for part in flash["programmed"]:
+        if part not in by_part:
+            raise SystemExit(f"{part}: flash record for a part without a device_ids row")
+    for row in rows:
+        records = flash_records(row["part_number"])
+        if records and "flash programming" not in row["note"]:
+            row["note"] = "; ".join(x for x in (row["note"],
+                                    "flash programming verified (erase, program and readback matched)") if x)
+        for record in records.values():
+            term = f"flash:{record['by']}({record['evidence']})"
+            if term not in row["basis"].split("+"):
+                row["basis"] += f"+{term}"
 
 
 def family_addresses() -> list[dict]:
@@ -188,6 +211,7 @@ def main() -> int:
 
     id_rows = evt_ids(family_of, address_of)
     confirm_measurements(id_rows)
+    confirm_flash(id_rows)
 
     dest = paths.table("device_id_addresses", args.out)
     dest.parent.mkdir(parents=True, exist_ok=True)

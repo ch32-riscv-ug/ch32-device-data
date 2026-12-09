@@ -1,0 +1,49 @@
+{
+  "_comment": "Flash measured on silicon by consumers. `records` names each measurement once (who, how, where it is written down); `programmed` lists the parts on which an erase, a program and a readback matched, with the record and (when reported) the last unit that passed; `zero_wait` lists where the reading speed changes (the end of the zero-wait area) and the FLASH_OBR the same part read back. pipeline/build/build_device_ids.py turns `programmed` into the note `flash programming verified` and the basis `flash:<by>(<evidence>)`; pipeline/extract/rm/extract_flash_program_method.py adds it as `measured:<by>(<evidence>, <part>)` without changing the confidence; pipeline/extract/rm/extract_memory.py uses `zero_wait` to settle a FLASH_OBR bit position on which the reference manual and the EVT header disagree (the row turns confirmed only if the reading by one position gives the measured CODE size and the other does not; the other position stays as a `!` source). A part's chip ID measurement lives in curated/device-ids-measured.json, not here.",
+  "records": {
+    "oep-2026-10-22": {
+      "by": "ch32rv",
+      "evidence": "ch32rv/docs/data-requests/measured/oep-m030-v407-2026-10-22.md",
+      "method": "erase, program and readback over an OEP probe, 1-wire SWIO"
+    },
+    "sketch-2026-12-09": {
+      "by": "arduinocore-ch32rv",
+      "evidence": "ArduinoCore-CH32RV/TODO.ja.md@39a1d848",
+      "method": "erased and programmed from a sketch, read back over the probe, up to the last unit of the range; past it an exception, a refusal or a copy of the start (reported by the [core] session, 2026-12-09)"
+    },
+    "read-speed-2026-12-09": {
+      "by": "arduinocore-ch32rv",
+      "evidence": "ArduinoCore-CH32RV/TODO.ja.md@2f36428a",
+      "method": "16 KiB read 8 times at the default clock, clocks per word on either side of the boundary (reported by the [core] session, 2026-12-09)"
+    },
+    "obr-2026-10-10": {
+      "by": "ch32rv",
+      "evidence": "ch32rv/target/hil-v407-2026-10-10",
+      "method": "FLASH_OBR read before and after the identity capture (0x03fffefe / 0x03fffefc; bits 8 and 9 the same in both)"
+    }
+  },
+  "programmed": {
+    "CH32H417QEU6": {"sketch-2026-12-09": {"last_unit_kib": 952, "unit_kib": 8}},
+    "CH32L103C8T6": {"sketch-2026-12-09": {"last_unit_kib": 63}},
+    "CH32M030G8R7": {"oep-2026-10-22": {}, "sketch-2026-12-09": {"last_unit_kib": 63}},
+    "CH32V003F4P6": {"sketch-2026-12-09": {"last_unit_kib": 15}},
+    "CH32V006K8U6": {"sketch-2026-12-09": {"last_unit_kib": 61}},
+    "CH32V103R8T6": {"sketch-2026-12-09": {"last_unit_kib": 63}},
+    "CH32V203C8T6": {"sketch-2026-12-09": {"last_unit_kib": 220}},
+    "CH32V205RCT6": {"sketch-2026-12-09": {"last_unit_kib": 252}},
+    "CH32V307VCT6": {"sketch-2026-12-09": {"last_unit_kib": 476}},
+    "CH32V407WEU6": {"oep-2026-10-22": {}, "sketch-2026-12-09": {"last_unit_kib": 988}},
+    "CH32X035C8T6": {"sketch-2026-12-09": {"last_unit_kib": 61}},
+    "CH32X315MCU6": {"sketch-2026-12-09": {"last_unit_kib": 476}}
+  },
+  "zero_wait": {
+    "CH32V407WEU6": {
+      "record": "read-speed-2026-12-09",
+      "end_kib": 512,
+      "clocks_per_word": "3.5 below, 19.4 above (200 MHz)",
+      "obr": "0x03fffefe",
+      "obr_record": "obr-2026-10-10",
+      "same_chip": "the chip whose speed was measured (bench v407weu6-yd-p4) read FLASH_OBR = 0x03fffefc and option bytes a5 5a bf 40 (USER 0xBF) over the probe, twice each (reported by the [core] session, 2026-12-10): bits 8 and 9 are the same as in the 2026-10-10 record, which is the one cited because it is written down"
+    }
+  }
+}

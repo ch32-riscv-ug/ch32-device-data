@@ -295,7 +295,7 @@ memory_configs,datasheet_value,`1` on the pair the datasheet comparison table li
 memory_configs,option_byte_bits,Position of the field within the USER option byte at `0x1FFFF800` (write side).,text,never empty,as-printed,data
 memory_configs,obr_bits,Position of the field within `FLASH_OBR` (read side).,text,never empty,as-printed,data
 memory_configs,condition,Constraint attached to this code only.,text,no constraint,prose,data
-memory_configs,confidence,Confidence of the row: conflict = bases contradict each other and need human judgement (the `!` marker in basis says which column is disputed).,enum(conflict),never empty,fixed,provenance
+memory_configs,confidence,Confidence of the row: conflict = bases contradict each other and need human judgement (the `!` marker in basis says which column is disputed); confirmed = the dispute is settled by a measurement on silicon (the losing source stays as `!` in basis).,enum(confirmed|conflict),never empty,fixed,provenance
 memory_configs,basis,"Sources that support the row, joined by `+` (e.g. `pin-table:zh`, `products:en`, `evt(...)`, `rm(...)`, `rule:...`, `manual:...`, `measured:...`); a `!` prefix marks a source that contradicts the kept value and `(=...)` gives what it states instead.",text,never empty,prose,provenance
 memory_map,family,Family key; joins families.family.,name,never empty,fixed,data
 memory_map,region,Region name from the EVT `*_BASE` constant (or the linker-script region for `link-origin`).,name,never empty,as-printed,data
