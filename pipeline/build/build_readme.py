@@ -468,6 +468,10 @@ def comparison_section(data: Data, series: dict) -> list[str]:
     # 読めてしまう。ピン配置とパッケージの節には出るので、消えるわけではない。
     stated = {r["part_number"] for r in data.attributes}
     missing = [p["part_number"] for p in products if p["part_number"] not in stated]
+    # 比較表に載らず、温度グレードの兄弟から属性を写した型番（build_tables の
+    # sibling_attribute_rows）。列は出すが、datasheet の列ではないことを断る。
+    copied_from = {r["part_number"] for r in data.attributes if r["basis"] == "rule:pn-temp-grade-sibling"}
+    copied = [p["part_number"] for p in products if p["part_number"] in copied_from]
     products = [p for p in products if p["part_number"] in stated]
     if len(products) < 2:
         return []
@@ -552,6 +556,12 @@ def comparison_section(data: Data, series: dict) -> list[str]:
         out += [f"{', '.join(missing)} is not in the datasheet's comparison table, "
                 "so it has no column here; every value it does have is in "
                 "`index/products.csv`.", ""]
+    if copied:
+        one = len(copied) == 1
+        out += [f"{', '.join(copied)} {'is' if one else 'are'} not in the datasheet's comparison "
+                f"table; {'its column is' if one else 'their columns are'} "
+                "copied from the part that differs only in the temperature-grade digit "
+                "(`rule:pn-temp-grade-sibling`, see `catalog/README.md`).", ""]
     if differing and len(differing) < len(body):
         out += [f"Only the {len(differing)} rows that differ between these "
                 f"{len(parts)} products; the other {len(body) - len(differing)} "

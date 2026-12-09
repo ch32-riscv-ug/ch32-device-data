@@ -127,7 +127,10 @@ def main() -> int:
     with paths.table("products").open(newline="", encoding="utf-8") as f:
         catalogue = list(csv.DictReader(f))
     with paths.table("product_attributes").open(newline="", encoding="utf-8") as f:
-        attributes = list(csv.DictReader(f))
+        # 温度グレードの兄弟から写した行（比較表に載らない型番。build_tables の
+        # sibling_attribute_rows）は数えない。兄弟は同じ series にいて同じことを言うので
+        # 失うものは無く、数えると写しの reference が series の確度を下げる。
+        attributes = [r for r in csv.DictReader(f) if r["basis"] != "rule:pn-temp-grade-sibling"]
 
     # 型番 → その型番が載る datasheet、と series。
     sheet_of = {r["part_number"]: r["datasheet"] for r in catalogue}

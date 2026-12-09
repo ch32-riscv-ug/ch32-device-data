@@ -44,6 +44,12 @@ on every other column; the one pair that does not (`CH32M030C8U3`/`C8U7`) has `3
 not a grade, so the rule requires both digits to be grades. A row is never created from silicon alone: some WCH
 document must name the part first.
 
+The sibling's comparison-table attributes are copied too (`evidence/product_attributes`, basis
+`rule:pn-temp-grade-sibling`, confidence `reference`), so `index/capabilities` and the peripheral columns of
+`index/parts` can say "no USB" for these parts instead of nothing. The datasheets support this: CH32L103's notes say
+the K8U7 "shares identical performance characteristics except for a broader operating temperature range" with the
+K8U6 (the table leaving CAN FD blank for K8U7 is a cell omission).
+
 **One exception, by the user's decision: `CH32V006F8U6`** (2026-12-08). No WCH document names it -- the
 datasheet and WCH's product list print only `F8U7`, and the EVT writes the grade-less `CH32V006F8U`
 (`CH32V006F8U-0x006206x0`) -- but it is sold under that name (WeAct Studio's "CH32V006F8U6 CoreBoard") and the

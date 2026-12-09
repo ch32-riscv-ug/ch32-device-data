@@ -754,7 +754,33 @@ def evt_only_rows(rows: list[dict], declared: dict[str, list[str]],
                          ("silicon:wch-linke", str(fact[field]) if field in fact else None)])
         judge_field(row, "temperature", [("rule:pn-temp-grade", TEMP_GRADE[part[-1]])])
         judge_field(row, "packing", [])
+        row["_sibling"] = sibling["part_number"]
         out.append(row)
+    return out
+
+
+def sibling_attribute_rows(rows: list[dict], attributes: list[dict]) -> list[dict]:
+    """比較表に載らない型番（EVT だけ・例外で足した型番）の比較表の属性を、温度グレードの
+    兄弟から写す（2026-12-09、ch32rv の報告）。
+
+    これが無いと、その型番は product_attributes に行を持たず、そこから作る capabilities と
+    parts の周辺の列が空になる——「USB が無い」と「分からない」が見分けられない
+    （`CH32V006K8U6`・`F8U6`）。ほかの列と同じ `rule:pn-temp-grade-sibling` で、確度は
+    reference。温度違いの兄弟が温度のほかは同じであることは、CH32L103 の datasheet が注で
+    言う（「compared to the CH32L103K8U6, the CH32L103K8U7 shares identical performance
+    characteristics except for a broader operating temperature range」）。
+    """
+    by_part: dict[str, list[dict]] = collections.defaultdict(list)
+    for a in attributes:
+        by_part[a["part_number"]].append(a)
+    out = []
+    for row in rows:
+        sibling = row.pop("_sibling", None)
+        if not sibling or row["part_number"] in by_part:
+            continue
+        for a in by_part.get(sibling, []):
+            out.append({**a, "part_number": row["part_number"],
+                        "confidence": "reference", "basis": "rule:pn-temp-grade-sibling"})
     return out
 
 
@@ -800,6 +826,8 @@ def main() -> int:
     # regeneration and later insertions reproducible with no tie left to chance.
     rows.sort(key=lambda r: (r["part_number"], r["family"], r["datasheet"]))
     attributes = attribute_rows(rows)  # removes the stashed attribute dicts
+    attributes += sibling_attribute_rows(rows, attributes)
+    attributes.sort(key=lambda a: (a["part_number"], int(a["order"])))
     packages = package_rows(rows, dims)  # also removes the stashed evidence
     series = series_rows(rows)
     write_csv(paths.table("products", args.out), rows, PRODUCT_COLUMNS)
