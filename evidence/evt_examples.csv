@@ -700,8 +700,12 @@ CH32V103,FLASH,FLASH_Program,"FLASH erase/read/write, and fast programming",conf
 CH32V103,FreeRTOS,FreeRTOS,,reference,evt:tree,
 CH32V103,FreeRTOS,FreeRTOS_Core,FreeRTOS migration routines,reference,evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,GPIO,GPIO_Toggle,GPIO routines,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
-CH32V103,HarmonyOS,LiteOS_M_V103,,reference,evt:tree,
-CH32V103,HarmonyOS,LiteOS_m,HarmonyOS migration routine,reference,evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-FLASH,WCH-GUI-FLASH routine(Low CPU usage),confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-FLASH/GUI_ExternalFlash,WCH-GUI-FLASH use external flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-FLASH/GUI_Onflash,WCH-GUI-FLASH use internal flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-LIVE,WCH-GUI-LIVE routine(Save storage resources),confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-LIVE/DEMO1,WCH-GUI-LIVE basic routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,GUI,WCH-GUI-LIVE/DEMO2,WCH-GUI-LIVE complex routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,I2C,I2C_10bit_Mode,"10 bit address mode, master / slave mode transceiver routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,I2C,I2C_7bit_Interrupt_Mode,Use interrupt to receive and send routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,I2C,I2C_7bit_Mode,"7-bit address mode, master / slave mode, transceiver routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
@@ -712,6 +716,8 @@ CH32V103,IAP,UART_USB_IAP,IAP Upgrade Routine - Built-in Hex to Bin Tool and IAP
 CH32V103,INT,Interrupt_VTF,VTF IRQ interrupt routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,INT,VectorInRAM,Vector in RAM routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,IWDG,IWDG,Independent Watchdog routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
+CH32V103,OpenHarmony,LiteOS_M_V103,,reference,evt:tree,
+CH32V103,OpenHarmony,LiteOS_m,LiteOS_m migration routine,reference,evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,PWR,PVD_VoltageJudger,PVD voltage Judger Routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,PWR,PVD_Wakeup,STOP mode PVD wakeup MCU Routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt
 CH32V103,PWR,Sleep_Mode,"low power consumption, sleep mode routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V103_List_EN.txt

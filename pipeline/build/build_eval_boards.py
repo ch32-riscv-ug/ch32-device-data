@@ -72,7 +72,8 @@ REST = re.compile(r"^(?P<name>CH32[A-Za-z0-9&]+?)[-_](?P<extra>[A-Za-z][A-Za-z0-
 # 単位で作られるので、同じ package の型番が複数当たるのは正常。
 TRAILING = 3
 # 説明書と回路図。CH32V006 だけ `-EN` を付けない。
-MANUAL_EN = re.compile(r"Evaluation\s+Board\s+Reference(?:-EN)?\.pdf$", re.IGNORECASE)
+# 区切りは空白か `_`（CH32V103 の EVT は 2026-11 版で `CH32V103_Evaluation_Board_Reference.pdf` に改名）。
+MANUAL_EN = re.compile(r"Evaluation[\s_]+Board[\s_]+Reference(?:-EN)?\.pdf$", re.IGNORECASE)
 MANUAL_ZH = re.compile(r"评估板说明书\.pdf$")
 SCHEMATIC = re.compile(r"SCH\.pdf$", re.IGNORECASE)
 # CH32F208C と共用の板。F 系（Cortex-M3）は対象外なので V 側の名前に直す。
