@@ -699,8 +699,11 @@ def errata_section(data: Data, family: str) -> list[str]:
         return []
     out = ["## Errata", ""]
     for e in sorted(rows, key=lambda e: e["id"]):
-        applies = ", ".join(e["series"].split(";"))
-        out.append(f"- {e['description']} *(applies: {applies}; {e['condition']})*")
+        # Rows that hold on every chip of the series have no condition: no
+        # trailing "; " then (it used to read "(applies: CH32X035; )").
+        applies = "; ".join(filter(None, (", ".join(e["series"].split(";")),
+                                          e["condition"])))
+        out.append(f"- {e['description']} *(applies: {applies})*")
     out.append("")
     return out
 
