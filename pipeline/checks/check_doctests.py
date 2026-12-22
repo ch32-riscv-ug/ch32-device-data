@@ -82,6 +82,10 @@ def main() -> int:
 
 
 def run(files: list[tuple[Path, str]]) -> int:
+    # **CI と同じく標準ライブラリだけで走らせる。** 手元には jsonschema・pdfplumber が入って
+    # いるので、import 時にそれを要るようにした変更が手元では通り、CI で初めて落ちた（2026-12-22）。
+    sys.path[:] = [p for p in sys.path
+                   if not {"site-packages", "dist-packages"} & set(Path(p).parts)]
     for path, _ in files:
         sys.path.insert(0, str(path.parent))
     bad: list[str] = []
