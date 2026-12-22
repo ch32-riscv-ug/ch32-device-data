@@ -26,9 +26,8 @@ Columns derived through the vocabulary (`peripheral`, `role`, `port`, `gpio`, an
 **not** here; they are in the index.
 
 **No evidence table is a contract.** Consumers read [`index/`](../index/README.md) only, which is the whole
-public surface; the evidence tables it publishes are copied into `index/` under the same name (listed in
-`pipeline/common/paths.py` `PUBLISHED` and in the index README). The "stable" mark these tables used to carry was
-retired on 2026-10-01, once every consumer had moved to `index/`.
+public surface. Facts published as they are get written straight into `index/` and are not here (they are listed
+in `pipeline/common/paths.py` `PUBLISHED` and in the index README).
 
 ## Each file
 

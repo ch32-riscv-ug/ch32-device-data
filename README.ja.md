@@ -60,7 +60,7 @@ reference manual・EVT）から**機械抽出したCSV**と、そこから各fam
   比較表は「シリーズ内で差がある列」しか持たないので機能フラグを作れない。
   **機能説明章の節見出し**を採る。節番号は言語に依らないので中英が厳密に対応する
 - `pipeline/extract/rm/extract_memory.py`: FLASH/SRAMの境界がoption byteで動くpartの組合せを
-  `index/memory_configs.csv`にする。`products.csv`の`flash_bytes`/`sram_bytes`は
+  `index/memory_configs.csv`にする。`index/parts.csv`の`flash_bytes`/`sram_bytes`は
   datasheetの比較表が載せる1組しか言わないので、**振り直せること自体がそこから
   読めない**。reference manualが符号と適用先を、EVTの`Link.ld`が組合せを言い、
   両者を突き合わせる。**「出荷時の組」と言えるものは無い**——RMは復位値を`x`と

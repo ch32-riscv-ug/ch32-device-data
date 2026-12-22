@@ -48,4 +48,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" "$ZIP" \
             --title "$GITHUB_REF_NAME" \
-            --notes "Public surface (index/) at $(git rev-parse --short HEAD). Verify the files against manifest.csv. Breaking changes, if any, are listed below."
+            --notes "Public surface (index/) at $(git rev-parse --short HEAD). Verify the files against manifest.csv."

@@ -65,7 +65,7 @@ and the working conventions for the structured-PDF pipeline.
   This takes **the section headings of the functional-description chapter**; section numbers do not depend on
   the language, so Chinese and English match exactly
 - `pipeline/extract/rm/extract_memory.py`: the FLASH/SRAM splits for parts whose boundary moves with an option byte, into
-  `index/memory_configs.csv`. `flash_bytes`/`sram_bytes` in `products.csv` give only the one pair
+  `index/memory_configs.csv`. `flash_bytes`/`sram_bytes` in `index/parts.csv` give only the one pair
   the datasheet comparison table prints, so **that the split can be changed at all cannot be
   read from there**. The reference manual gives the encoding and the parts it applies to, EVT's `Link.ld` gives the combinations,
   and the two are checked against each other. **There is no "factory pair"** -- the RM gives the reset value only as `x`,

@@ -555,7 +555,7 @@ def comparison_section(data: Data, series: dict) -> list[str]:
     if missing:
         out += [f"{', '.join(missing)} is not in the datasheet's comparison table, "
                 "so it has no column here; every value it does have is in "
-                "`index/products.csv`.", ""]
+                "`index/parts.csv`.", ""]
     if copied:
         one = len(copied) == 1
         out += [f"{', '.join(copied)} {'is' if one else 'are'} not in the datasheet's comparison "

@@ -149,7 +149,7 @@ cleanになれば次の周期で入る。
 1. `regenerate.py --full --verify --human` が全段成功した状態を commit する（作業ツリーを clean に）
 2. 人が push する
 3. 人が tag `v<major>.<minor>…` を打って push する。`.github/workflows/release.yml` が検査を確かめ、`index/` の
-   zip を付けた release を作る。壊す変更があればリリースノートに書く
+   zip を付けた release を作る。壊す変更があれば、できた release のノートに人が書き足す
 
 ## 守ること
 
@@ -177,8 +177,8 @@ cleanになれば次の周期で入る。
   [data-layout.ja.md](data-layout.ja.md)
 - **公開面は`index/`の下だけ**（ユーザー方針、2026-09-30決定・同日実装・2026-10-01に全consumerが移行済み。
   [public-surface.ja.md](public-surface.ja.md)、約束の本文は[index/README の「Contract for consumers」](../index/README.md#contract-for-consumers)）。
-  consumerは`catalog/`・`evidence/`を読まない。公開する目録・証拠の表は`pipeline/common/paths.py`の`PUBLISHED`に1行足して
-  `index/`へ写す（行はそのまま、内部の列だけ落としてよい。`check_tables.published_surface`が元との一致を見る）。
+  consumerは`catalog/`・`evidence/`を読まない。そのまま公開する表は`pipeline/common/paths.py`の`PUBLISHED`に1行足し、
+  生成器が`index/`へ直接書く（`catalog/`・`evidence/`に同じ表は置かない。`check_tables.published_surface`が見る）。
   **consumerが要るデータは依頼を受けて公開面へ載せる**——保証・保守できる表だけ（形が生成器の定数で決まる・全行に
   出所・不変条件が検査に載る・再生成できる）、consumer専用の表は作らない。データの中に版の番号は持たない
   （利用者は commit と manifest の sha256 で固定する）。公開面の列の削除・改名・書き方の変更・familyなどの鍵の改名は

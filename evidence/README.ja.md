@@ -26,8 +26,8 @@
 ここには**無く**、索引にあります。
 
 **証拠の表はどれも契約ではありません。** consumer が読むのは [`index/`](../index/README.ja.md) の下だけで、そこが公開面の
-全部です。公開する証拠の表は同じ名前で `index/` に写してあります（一覧は `pipeline/common/paths.py` の `PUBLISHED` と
-索引の README）。以前の「安定」印は、全 consumer が `index/` へ移り終えた 2026-10-01 に外しました。
+全部です。資料の事実のうち、そのまま公開する表は `index/` に直接書かれ、ここにはありません（一覧は
+`pipeline/common/paths.py` の `PUBLISHED` と索引の README）。
 
 ## 各ファイル
 
