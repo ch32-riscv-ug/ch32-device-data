@@ -1251,7 +1251,7 @@ def column_dictionary() -> list[str]:
         if not r["meaning"].strip() or not r["empty"].strip():
             bad.append(f"{where} の meaning か empty が空")
         # `spelling`: 綴りを誰が決めるか（2026-10-01、core の相談）。`fixed` はこの repository が
-        # 決める鍵・識別子・語彙で、既存の綴りを変えるのは壊す変更（リリースノートに書く）。`as-printed` は資料・EVT の
+        # 決める鍵・識別子・語彙で、既存の綴りを変えるのは壊す変更（commit の説明に書く）。`as-printed` は資料・EVT の
         # 綴りのままで、資料の改版で変わりうる。`prose` は照合に使わない文。空は値の列。
         if r["spelling"] not in ("fixed", "as-printed", "prose", ""):
             bad.append(f"{where} の spelling {r['spelling']!r} が語彙に無い")
@@ -1850,7 +1850,7 @@ def main() -> int:
         if r["update_vector"] and (r["family"], r["update_vector"]) not in irq_names:
             bad.append(f"timers: {r['family']} の {r['timer']} が指す割り込み "
                        f"{r['update_vector']!r} が interrupts にない")
-        for macro in (m for m in r["condition"].split(";") if m):
+        for macro in (m for m in r["condition"].split("|") if m):
             if (r["family"], macro) not in variant_macros:
                 bad.append(f"timers: {r['family']} の condition が呼ぶ {macro} が "
                            "evt_variants にない")

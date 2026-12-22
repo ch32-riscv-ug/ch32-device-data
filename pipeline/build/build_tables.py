@@ -851,7 +851,7 @@ PRODUCT_COLUMNS = [
     "gpio_count", "temperature", "packing", "listed_as", "datasheet",
 ]
 PACKAGE_COLUMNS = [
-    "package", "pin_count", "body_size", "pin_pitch", "product_count", "families",
+    "package", "pin_count", "body_size", "pin_pitch", "part_number_count", "families",
 ]
 SERIES_COLUMNS = [
     "series", "family", "core", "isa", "flash_bytes", "sram_bytes",
@@ -1022,7 +1022,7 @@ def package_rows(rows: list[dict], dims: dict) -> list[dict]:
             a["leads"].add(leads)
     out = []
     for name, a in sorted(agg.items()):
-        entry = {"package": name, "product_count": a["count"],
+        entry = {"package": name, "part_number_count": a["count"],
                  "families": ";".join(sorted(a["families"]))}
         readings = []
         counted = package_pins(name)

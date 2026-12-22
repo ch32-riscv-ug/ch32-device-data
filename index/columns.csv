@@ -379,7 +379,7 @@ packages,package,Package name key.,name,never empty,fixed,data
 packages,pin_count,Lead count.,integer,never empty,,data
 packages,body_size,Body size as `W*Lmm`.,text,never empty,as-printed,data
 packages,pin_pitch,Lead pitch with unit (e.g. `0.5mm`).,text,never empty,as-printed,data
-packages,product_count,Number of part numbers in this package.,integer,never empty,,data
+packages,part_number_count,Number of part numbers in this package.,integer,never empty,,data
 packages,families,Families that use the package.,list(;),never empty,fixed,data
 packages,pin_count_confidence,"Confidence of `pin_count`: confirmed = two or more independent bases agree, or a person checked the content and recorded the basis.",enum(confirmed),never empty,fixed,provenance
 packages,body_size_confidence,"Confidence of `body_size`: confirmed = two or more independent bases agree, or a person checked the content and recorded the basis.",enum(confirmed),never empty,fixed,provenance
@@ -616,7 +616,7 @@ timers,counter_width_bits,"Counter width in bits, from the RM CNT field table.",
 timers,channels,"Highest channel number reaching a pin, counted from index/pinout (not the silicon's limit).",integer,no channel of the timer reaches a pin,,data
 timers,complementary,`1` if any complementary output (`CHxN`) reaches a pin.,enum(1),no complementary output reaches a pin,,data
 timers,update_vector,"Interrupt vector name of the timer's update interrupt, from interrupts.",name,no vector found for the timer,as-printed,data
-timers,condition,Variant macros the counter width applies to.,list(;),unconditional,as-printed,data
+timers,condition,Variant macros the counter width applies to.,list(|),unconditional,as-printed,data
 timers,confidence,"Confidence of the row: conflict = bases contradict each other and need human judgement (the `!` marker in basis says which column is disputed); reference = only one basis, with neither corroboration nor contradiction.",enum(conflict|reference),never empty,fixed,provenance
 timers,basis,"Sources that support the row, joined by `+` (e.g. `pin-table:zh`, `products:en`, `evt(...)`, `rm(...)`, `rule:...`, `manual:...`, `measured:...`); a `!` prefix marks a source that contradicts the kept value and `(=...)` gives what it states instead.",text,never empty,prose,provenance
 timer_itr,family,Family key; joins families.family.,name,never empty,fixed,data

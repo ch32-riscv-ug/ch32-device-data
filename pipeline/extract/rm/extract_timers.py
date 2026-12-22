@@ -212,7 +212,7 @@ def main() -> int:
                 "counter_width_bits": timer["counter_width_bits"],
                 "update_vector": irq_of.get((family, timer["timer"]), ""),
                 # 幅が variant で変わるなら、その variant を条件に置く。
-                "condition": ";".join(applies),
+                "condition": "|".join(applies),
                 # variant で変わる幅は condition 列が言う。確度は RM の1つの根拠なので reference。
                 "confidence": ("reference" if applies else
                                "conflict" if varies else "reference"),
