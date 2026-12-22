@@ -79,7 +79,7 @@ CH32M030,I_VHV,Continuous input current (supply current) for all V_HV pins.,,,60
 CH32M030,T_A,Ambient temperature at work,"CH32M030C8T7, CH32M030C8U7 CH32M030G8R7, CH32M030K8U7",-40,105,℃,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,T_A,Ambient temperature at work,CH32M030C8U3,-40,125,℃,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,T_S,Ambient temperature during storage,,-40,150,℃,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
-CH32M030,V_B,High-side bootstrap supply voltage,,-0.3,40,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
+CH32M030,V_B,High-side bootstrap supply voltage,,-0.3,40,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,V_BPEAK,High-side bootstrap 1% duty cycle pulse voltage,,-0.3,42,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
 CH32M030,V_B_S,Voltage difference between high-side bootstrap power supply and floating ground,,-0.3,12,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
 CH32M030,V_DD33-GND,Power supply voltage of common I/O pin and analog part (V_DD33),,-0.3,3.8,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
@@ -89,7 +89,7 @@ CH32M030,V_ESD(HBM),ESD electrostatic discharge voltage to external pins USB and
 CH32M030,V_HO,Output voltage of high-side driver,,VS-0.3,VB+0.3,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
 CH32M030,V_HV-GND,External main supply voltage (V_HV),,-0.3,30,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,V_IN,Input voltage on HV high voltage I/O pin PC5,,-0.3,VHV+7,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
-CH32M030,V_IN,Input voltage on common I/O pin,,-0.3,VDD33+0.3,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
+CH32M030,V_IN,Input voltage on common I/O pin,,-0.3,VDD33+0.3,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,V_IN,Input voltage on high-voltage I/O pin CCx (there may be leakage),,-0.3,28,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,V_IN,Voltage on HV high voltage I/O pin PB7,,-0.3,40,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.29),CH32M030DS0.PDF
 CH32M030,V_LO,Output voltage of low-side driver,,-0.3,VDD8+0.3,V,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
