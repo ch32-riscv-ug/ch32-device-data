@@ -34,9 +34,9 @@ consumer が依頼 → 保証・保守できる形に整えて公開 → consume
 
 - 表・列・行を足すのは壊す変更ではない
 - **壊す変更**は、列の削除・改名、列の書き方の変更、鍵や `fixed` の値の改名。組にしてブランチで用意し、
-  consumer と時期を合わせて main に入れ、リリースノートに書く
-- データの中に版の番号は持たない。リリースは tag で名付ける（手順は [handoff の「リリース」](handoff.ja.md#リリース)）
-- consumer は commit か tag と、`index/manifest.csv` の sha256 で固定する
+  consumer と時期を合わせて main に入れ、commit の説明に書く
+- データの中に版の番号は持たず、tag も付けない
+- consumer は commit と、`index/manifest.csv` の sha256 で固定する
 
 ## 守らせ方
 

@@ -142,14 +142,10 @@ cleanになれば次の周期で入る。
    `pipeline/ingest/convert.py` の `CONVERTER_VERSION` を上げたときも同じ流れ
    （全bundleが増分再変換される。VSCodeの再起動で中断しても文書単位で原子的なので再開できる）
 
-### リリース
+### 公開
 
-公開面（`index/`）の版を出す手順。push と tag は人が行う。
-
-1. `regenerate.py --full --verify --human` が全段成功した状態を commit する（作業ツリーを clean に）
-2. 人が push する
-3. 人が tag `v<major>.<minor>…` を打って push する。`.github/workflows/release.yml` が検査を確かめ、`index/` の
-   zip を付けた release を作る。壊す変更があれば、できた release のノートに人が書き足す
+公開面（`index/`）は main の commit がそのまま公開で、tag は付けない。`regenerate.py --full --verify --human` が
+全段成功した状態を commit し、人が push する。consumer を壊す変更は commit の説明に書く。
 
 ## 守ること
 
@@ -182,7 +178,7 @@ cleanになれば次の周期で入る。
   **consumerが要るデータは依頼を受けて公開面へ載せる**——保証・保守できる表だけ（形が生成器の定数で決まる・全行に
   出所・不変条件が検査に載る・再生成できる）、consumer専用の表は作らない。データの中に版の番号は持たない
   （利用者は commit と manifest の sha256 で固定する）。公開面の列の削除・改名・書き方の変更・familyなどの鍵の改名は
-  リリースノートに書く。表・列・行を足すのは壊す変更ではない。
+  commit の説明に書く。表・列・行を足すのは壊す変更ではない。
   `confidence`の扱いはconsumerが決める
 - 資料どうしが食い違ったら**片方に寄せず`conflict`＋両論を`basis`に**。
   RMが書いていない値を推測で埋めない

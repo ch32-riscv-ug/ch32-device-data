@@ -68,12 +68,10 @@ remap 値をクリックするとその selector のレジスタ行へ飛びま�
 - **読むのは `index/` の下だけ。** `catalog/` と `evidence/` はこのリポジトリの作業の層で、形はいつでも
   変わります。ここに無いものが要るときは、外を読まずに公開を依頼してください（データの依頼）
 - **固定は commit と `manifest.csv` の sha256。** manifest がここの全 CSV の行数と sha256 を持ちます。
-  データの中に版の番号は持ちません——壊す変更は、読み手が固定を進めたときに「読む列が無い」ではっきり止まり、
-  リリースの版はタグで表します
-- **リリース。** tag `v<major>.<minor>...` を打つと、このディレクトリを1つの zip
-  （`ch32-device-data-index-<tag>.zip`。全 CSV・README 2つ）にした GitHub の release が出ます。consumer を
-  壊しうる変更——列の削除・改名、列の書き方の変更、鍵や `fixed` の値の改名——はリリースノートに書きます。
-  ネットワークなしでビルドするときは zip を取り、中の `manifest.csv` で照合してください
+  データの中に版の番号は持ちません——壊す変更は、読み手が固定を進めたときに「読む列が無い」ではっきり止まります
+- **壊す変更はありえます。** 列の削除・改名、列の書き方の変更、鍵や `fixed` の値の改名が壊す変更で、それを入れる
+  commit の説明に書きます。ネットワークなしでビルドするときは、固定した commit のこのディレクトリを手元に置き、中の
+  `manifest.csv` で照合してください
 - **列は名前で読む。** 列の並び順は契約に入らず、表と列は断りなく足されます
 - **[`columns.csv`](columns.csv) がここの全表・全列を説明します**: `meaning`（意味）、`format`（`text`・`name`・`integer`・
   `decimal`・`hex`・`bits`・`reg-bits`・`list(;)`・`list(,)`・`list(|)`・`url`・`path`・`enum(a|b|...)`）、`empty`
@@ -82,7 +80,7 @@ remap 値をクリックするとその selector のレジスタ行へ飛びま�
   provenance が右端）
 - **`columns.csv` の `spelling` は、その列の綴りを誰が決めるかを言います**: `fixed` はこの repository が決める
   （鍵、`routes.selector`・`operating_conditions.symbol` のような付けた識別子、`pinout.peripheral`/`role` の
-  ような正規化した語彙）——既存の値の改名は壊す変更（リリースノートに書く）なので、照合はこちらで。`as-printed` は
+  ような正規化した語彙）——既存の値の改名は壊す変更（commit の説明に書く）なので、照合はこちらで。`as-printed` は
   datasheet・RM・EVT ヘッダの綴りのまま（`pinout.signal`・`memory_map.region`・`clock_symbols.symbol`・
   `operating_conditions.condition`）——資料に合わせるので、改版で変わりえます。
   `prose` は人が読む文で照合に使わない。空は値の列（数・番地）

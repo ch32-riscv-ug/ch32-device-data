@@ -74,12 +74,10 @@ row.
   request) rather than reading around the surface.
 - **Pin by commit plus the sha256 of `manifest.csv`.** The manifest lists every CSV here with its row count
   and sha256. There is no version number in the data: a breaking change stops a reader plainly when it moves
-  its pin (a column it reads is gone), and releases are named by tags.
-- **Releases.** A tag `v<major>.<minor>...` publishes a GitHub release carrying this directory as one zip
-  (`ch32-device-data-index-<tag>.zip`: every CSV and the two READMEs). Changes that can break a consumer
-  -- removing or renaming a column, changing how a column is written, renaming a key or a `fixed` value --
-  are listed in the release notes. Take the zip to build without the network, and check it against its own
-  `manifest.csv`.
+  its pin (a column it reads is gone).
+- **Breaking changes can happen.** Removing or renaming a column, changing how a column is written, and renaming
+  a key or a `fixed` value are breaking changes; the message of the commit that makes one says so. To build
+  without the network, keep a copy of this directory at the pinned commit and check it against its `manifest.csv`.
 - **Read columns by name, not by position.** Column order is not part of the contract, and tables and
   columns are added without notice.
 - **[`columns.csv`](columns.csv) describes every column** of every table here: `meaning`, `format`
@@ -89,7 +87,7 @@ row.
   against the data (every column covered, enum values, integer/hex shapes, `never empty`, provenance last).
 - **`columns.csv` `spelling` says whose spelling a column carries**: `fixed` = chosen by this repository
   (keys, assigned identifiers such as `routes.selector` and `operating_conditions.symbol`, normalised
-  vocabulary such as `pinout.peripheral`/`role`); renaming an existing value is a breaking change (listed in the release notes), so match on
+  vocabulary such as `pinout.peripheral`/`role`); renaming an existing value is a breaking change (stated in the commit message), so match on
   these. `as-printed` = the datasheet's, reference manual's or EVT header's own spelling (`pinout.signal`,
   `memory_map.region`, `clock_symbols.symbol`, `operating_conditions.condition`); it follows the documents and
   can change when one is revised. `prose` = text for people, not for matching.
