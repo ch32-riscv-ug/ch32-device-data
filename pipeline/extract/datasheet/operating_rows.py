@@ -399,6 +399,13 @@ def split_pin_group(cell):
     return flat[:m.start()].strip(), " ".join(group.split())
 
 
+# **差の記号の折り返し**（`V -⏎DD8⏎GND` ＝ `V_DD8-GND`）。`CH32M030DS0.en` V1.3 が絶対最大定格表の
+# 記号の欄を狭めて出た形で、行を `_` で繋ぐと `V_-_DD8_GND` になり zh 版と対にならない。
+# 全corpus実測（2026-12-22）: 当たるのはこの表の2セルだけ（`General-⏎purpose⏎timer` は基底が
+# 1字でないので当たらない）。
+WRAPPED_DIFFERENCE = re.compile(r"^\s*([A-Z]) ?-\s*\n\s*([A-Z]+\d*)\s*\n\s*([A-Z]+)\s*$")
+
+
 def norm_symbol(cell):
     """記号セルを表の綴りへ。添字のあとの引数の括弧は下線を挟まない。
 
@@ -406,9 +413,13 @@ def norm_symbol(cell):
     ('t_SU(DATA_NOE)', 't_h(CLKH_NWAITV)')
     >>> norm_symbol("DuCy\\n(HSE)")
     'DuCy_(HSE)'
+    >>> norm_symbol("V -\\nDD8\\nGND"), norm_symbol("V -GND\\nDD8")
+    ('V_DD8-GND', 'V_DD8-GND')
     """
     # 添字を挟んで割れた脚注を先に畳む（`V (2⏎OHSAT⏎)` → `V ⏎OHSAT`）。
     cell = FOOTNOTE_SPLIT.sub(lambda m: "\n" + m.group(1), cell or "")
+    # 差の記号が狭い欄で `VDD8-`⏎`GND` と折り返した形は、1行で刷られた形に戻す。
+    cell = WRAPPED_DIFFERENCE.sub(r"\1 -\3\n\2", cell)
     # **基底が1行目に並び添字が2行目に並ぶ組版**は、行を`_`で繋ぐだけでは読めない
     # （`V -V`／`DD SS` は `V_-V_DD_SS` になってしまう）。絶対最大定格表を読み始めて
     # 実物が出たので呼ぶ（`V_DD-V_SS`・`V_HV-GND`・`|△V_DD_x|`。全corpus 30セル）。

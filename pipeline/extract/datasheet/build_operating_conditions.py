@@ -171,6 +171,25 @@ MIDDLE_SUBSCRIPT = re.compile(
     r"(?P<value>[-+0-9.]+ *[A-Za-zΩ℃%/]*)(?![A-Za-z0-9_])")
 
 
+# **引き算の式がマイナスの直後で折り返す**（`VDD33-`⏎`0.4V`、`(VINN-`⏎`100mV)`）。改行を空白に
+# すると `V_DD33- 0.4V` になるので詰める。語の折り返し（`low-`⏎`level`）は後ろが数でないので
+# 当たらない。全corpus実測（2026-12-22）: 6行、すべて電圧の差。
+WRAPPED_MINUS = re.compile(r"(?<=[A-Z0-9])- (?=\d+(?:\.\d+)?m?V(?![A-Za-z]))")
+
+
+def join_wrapped_minus(text: str) -> str:
+    """折り返しで割れた引き算の式を詰める。
+
+    >>> join_wrapped_minus("pin voltage = V_DD33- 0.4V")
+    'pin voltage = V_DD33-0.4V'
+    >>> join_wrapped_minus("from (VINN- 100mV) to (VINN+100mV)")
+    'from (VINN-100mV) to (VINN+100mV)'
+    >>> join_wrapped_minus("output low- level"), join_wrapped_minus("T_A = 25 - 5V")
+    ('output low- level', 'T_A = 25 - 5V')
+    """
+    return WRAPPED_MINUS.sub("-", text)
+
+
 def attested_symbols(rows: list[dict]) -> set[str]:
     """この表が実際に使っている `記号_添字` の綴り。"""
     out = {r.get("symbol", "") for r in rows}
@@ -236,6 +255,9 @@ def main() -> int:
     # **値の後ろに落ちた添字を戻す**（`F = 16MHz HCLK` → `F_HCLK = 16MHz`）。
     # 重複を畳む前に直す——直すと同じ主張の行が畳めることがある。
     reattached = reattach_condition_subscripts(combined)
+    for row in combined:
+        for column in ("parameter", "condition"):
+            row[column] = join_wrapped_minus(row.get(column) or "")
     print(f"条件の添字を記号のうしろへ戻した: {reattached} 行", file=sys.stderr)
 
     seen: set[tuple] = set()
