@@ -1924,6 +1924,21 @@ ArduinoCore-CH32RV の [core] セッションから受領した。根拠は同 r
 - まとめ: zero-wait の境目はリンクの大きさ（比較表の Flash）と同じだった。ESIG の FLACAP は、V307（288K）・
   V407（576K）・M030（16K）・X315（読めない）の4系列で、容量とも境目とも合わない。
 
+## 2026-12-26 CH32X035 の USB Host の受信応答ビット（[core] の報告）
+
+`errata` に `x035-usbfs-host-rx-no-ack-bit2` を足した（32→33行）。`HOST_RX_CTRL` の `RB_UH_R_RES` は RM（中・英とも）が
+bit 2、EVT の `USBFS_UH_R_RES` が bit 0 で、X035C8T6 の実測は RM のとおり。X033 と、送信側の `RB_UH_T_RES` は測っていない。
+
+- ⬜ **残り: `*_usb.h` のビット定義が `register_fields` に入っていない**。`extract_registers.py` が USB のレジスタを
+  番地と幅だけ読み、ビットは読まないので、この食い違いは `conflicts` に自動では出なかった。入れれば RM との照合が
+  全 family で効く（X035 と V103 は 8 bit のレジスタ、他は 16 bit にまとめた表もある）
+- 名前で粗く突き合わせた結果（RM の本文と `*_usb.h`、10 family）: X035 は同名50のうち食い違いはこの1件だけ。V103 は同名74で0件。
+  他の family で出た候補は、USBFS と USBHS で同じ名前を使うもの・2つの 8 bit レジスタを RM が 16 bit で書くもの
+  （`UEP_R_TOG` の bit 10）が多く、1件ずつは判定していない。H417・X315 の `USBHS_UEP_{TX,RX}_FIFO_{S,E}`
+  （RM は 15:0／31:16、EVT は 0xff／0xff00）は本当の食い違いかもしれない
+- M030 の英語版 RM の 16.2.3.7（p.232）は、X035 と同じ古い並び（bit 7/4/2）と新しい並び（bit 3/2/0）の表を2つ続けて載せている。
+  中文版（p.212）と EVT は新しいほうだけ
+
 ## 2026-12-22 CH32M030DS0 英語版 V1.2→V1.3 の取り込み
 
 中文版（V1.3）に版が揃った。動いたのは M030 の行だけ（operating_conditions 3,926→3,931、conflicts 228→227）。
