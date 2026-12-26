@@ -1924,6 +1924,17 @@ ArduinoCore-CH32RV の [core] セッションから受領した。根拠は同 r
 - まとめ: zero-wait の境目はリンクの大きさ（比較表の Flash）と同じだった。ESIG の FLACAP は、V307（288K）・
   V407（576K）・M030（16K）・X315（読めない）の4系列で、容量とも境目とも合わない。
 
+## 2026-12-26 CH32V307 の Standby の RAM 保持（[core] の報告）
+
+`errata` に `v307-standby-ram-bits-read-zero` を足した（33→34行）。CH32V307VCT6（chip ID `0x30700528`）1個の実測で、
+`PWR_CTLR` の bit 20:16 が書いても 0 のまま、Standby の後の 8 KB は4回とも消えた。RM（2.3.4・2.4.1）・データシート・
+EVT（`PWR_EnterSTANDBYMode_RAM`）には、ロットやリビジョンの条件が無い。
+
+- 1個だけの結果なので、`condition` を測った chip ID に絞った。ほかのリビジョンや V303・V305・V317 の結果が来たら広げる
+- ⬜ **残り: CH32V20x の `PWR_CTLR` bit 20:16 が `registers`／`register_fields` に無い**。RM は V20x にも適用と書き、
+  V203C8T6 の bit 16 は実測でも働くが、`ch32v20x.h` に define が無い（`ch32v30x.h` にはある）。どちらの表も define から
+  作るので、RM にだけあるビットは載らない。ほかの family に同じ抜けがどれだけあるかは数えていない
+
 ## 2026-12-26 CH32V203F8U6 の I2C と USB（[core] の指摘）
 
 `F8U6` に `F8P6` の値が入っていた。比較表は `F8x6` の見出しを2列にまたがらせ、I2C・USBD・USBHD・封装の行だけを
