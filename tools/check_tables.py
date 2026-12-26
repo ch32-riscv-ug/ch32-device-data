@@ -743,6 +743,37 @@ def remap_conflicts(t: dict) -> list[str]:
 
 
 # 条件の項（`SDIOEN=1`・`RB_UC_RST_SIE=0`）。`&` で並ぶ。
+# 1つの family に USB の全速コントローラーが2種類あるとき、製品表の種類 → pin 表の周辺名。
+USB_CONTROLLER_PINS = {
+    ("CH32V20x", "usbd"): "USB",      # PA11/PA12 の USBDM/USBDP
+    ("CH32V20x", "usbhd"): "USBFS",   # PB6/PB7 の USBFS_DM/USBFS_DP
+}
+
+
+def usb_controllers_have_pins(capabilities: list[dict], pinout: list[dict]) -> list[str]:
+    """製品表が「ある」と言う USB の端子が、その型番の pin 表に出ているか。
+
+    2つは別の表なので、片方の読み取りを誤ると食い違う。CH32V203F8U6 は製品表の
+    割れた列を読み落として USBFS と載り、pin 表は USBD の端子だけだった（2026-12-26、
+    [core] の指摘まで気づかなかった）。逆向き（端子はあるが製品表に無い）は、pin 表が
+    複数の封装で共用なので誤りと言えない（CH32V203K8T6）。
+
+    >>> cap = [{"part_number": "CH32V203F8U6", "family": "CH32V20x", "capability": "usb-fs", "qualifier": "usbhd"}]
+    >>> usb_controllers_have_pins(cap, [{"part_number": "CH32V203F8U6", "peripheral": "USB"}])
+    ['capabilities: CH32V203F8U6 は usb-fs/usbhd だが、pinout に USBFS の端子が無い']
+    >>> usb_controllers_have_pins(cap, [{"part_number": "CH32V203F8U6", "peripheral": "USBFS"}])
+    []
+    """
+    pinned = {(r["part_number"], r["peripheral"]) for r in pinout}
+    out = []
+    for r in capabilities:
+        need = USB_CONTROLLER_PINS.get((r["family"], r["qualifier"]))
+        if r["capability"] == "usb-fs" and need and (r["part_number"], need) not in pinned:
+            out.append(f"capabilities: {r['part_number']} は usb-fs/{r['qualifier']} だが、"
+                       f"pinout に {need} の端子が無い")
+    return out
+
+
 CONDITION_TERM = re.compile(r"^[A-Z][A-Za-z0-9_]*=[01]$")
 
 
@@ -1562,6 +1593,8 @@ def main() -> int:
     bad += routes_backed_by_pins(t)
     # 有効化ビットで pad が動く行（F-61）。条件の形と、pin 表が裏付けること。
     bad += pin_conditions_sane(t)
+    # 製品表の USB の種類と pin 表の端子（別々の表の突き合わせ）。
+    bad += usb_controllers_have_pins(t["index:capabilities"], t["index:pinout"])
     bad += figures_sane(t)
     # 格子と pin 表が同じ pad に別の値を与える食い違い（F-73）。
     bad += remap_conflicts(t)

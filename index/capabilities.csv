@@ -914,7 +914,6 @@ CH32V203F8P6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,
 CH32V203F8U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,9@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,clock,,text,,Max: 144MHz,cpu_clock_speed,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,flash,,text,,224K,code_flash_bytes,confirmed,products:zh+products:en
-CH32V203F8U6,CH32V203,CH32V20x,i2c,,count,1,1,communication_interface_i2c,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,opa-cmp,,count,2,2,opa_cmp,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,rtc,,marker,,Supported,rtc,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,spi,,count,1,1,communication_interface_spi,confirmed,products:zh+products:en
@@ -922,7 +921,7 @@ CH32V203F8U6,CH32V203,CH32V20x,systick,64bit,marker,,Supported,timer_systick_64_
 CH32V203F8U6,CH32V203,CH32V20x,timer-advanced,16bit,text,,1(3),timer_advanced_control_16_bit,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,timer-general,16bit,text,,3(3),timer_general_purpose_16_bit,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,usart,,count,2,2,communication_interface_usart_uart,confirmed,products:zh+products:en
-CH32V203F8U6,CH32V203,CH32V20x,usb-fs,usbhd,count,1,1,communication_interface_usb_fs_usbhd,confirmed,products:zh+products:en
+CH32V203F8U6,CH32V203,CH32V20x,usb-fs,usbd,count,1,1,communication_interface_usb_fs_usbd,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,voltage,,text,,3.3V,rated_voltage,confirmed,products:zh+products:en
 CH32V203F8U6,CH32V203,CH32V20x,watchdog,,text,,2 ( WWDG + IWDG ),timer_watchdog,confirmed,products:zh+products:en
 CH32V203G6U6,CH32V203,CH32V20x,adc-channel,with-tkey-per-unit,text,,10@2,adc_tkey_channel_unitcount,confirmed,products:zh+products:en

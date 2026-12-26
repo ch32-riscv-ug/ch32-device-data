@@ -356,6 +356,54 @@ def continued_columns(spans, carry: dict) -> dict[int, str] | None:
     return found if len(found) == len(previous) and min(found) >= 1 else None
 
 
+def split_columns(columns: dict[int, str], extents: dict[int, tuple[float, float]],
+                  spans) -> dict[int, int]:
+    """1つの型番の見出しが**2列以上にまたがる**とき、右側の列 → その型番の列。
+
+    CH32V203 の比較表は `F8x6` の見出しを2列にまたがらせ、封装で違う行だけ左右に割る:
+
+        |            F8x6             |
+        I2C        |    1    |   -    |
+        USBD       |    -    |   1    |
+        USBHD      |    1    |   -    |
+        封装形式   | TSSOP20 | QFN20  |
+
+    右の列には型番の見出しが無いので、見出しのある列だけを読むと**黙って落ち**、
+    F8U6（QFN20）に F8P6（TSSOP20）の I2C・USB が付いていた。見出しのセルの x 範囲に
+    中心が入る列だけを取る（見出しの外の列は、型番を持たない別の表の列）。
+
+    >>> split_columns({3: "F6P6", 4: "F8x6", 6: "G6U6"},
+    ...               {3: (174, 209), 4: (209, 280), 6: (280, 319)},
+    ...               [(57, 78), (78, 121), (121, 174), (174, 209), (209, 248), (248, 280), (280, 319)])
+    {5: 4}
+    >>> split_columns({1: "MCU6"}, {1: (90, 130)}, [(50, 90), (90, 130), (130, 200)])
+    {}
+    """
+    found: dict[int, int] = {}
+    for sub, span in enumerate(spans or ()):
+        if not span or sub in columns:
+            continue
+        middle = (span[0] + span[1]) / 2
+        for col, (x0, x1) in extents.items():
+            if col < sub and x0 < middle < x1:
+                found[sub] = col
+    return found
+
+
+def split_attributes(product: dict) -> list[dict]:
+    """見出しがまたがる列ごとの属性。左から順で、**空欄は左の列と同じ**。
+
+    >>> split_attributes({"attributes": {"SPI": "1", "I2C": "1"}, "_split": [{"I2C": "-"}]})
+    [{'SPI': '1', 'I2C': '1'}, {'SPI': '1', 'I2C': '-'}]
+    >>> split_attributes({"attributes": {"SPI": "1"}})
+    [{'SPI': '1'}]
+    """
+    out = [dict(product["attributes"])]
+    for own in product.get("_split") or ():
+        out.append({**out[-1], **own})
+    return out
+
+
 def join_wrap(head: str, tail: str) -> str:
     """ページ境界で切れた文字列を継ぐ。
 
@@ -453,8 +501,12 @@ def excepted(value: str, part: str, footnotes: dict[str, str]) -> bool:
 def read_column_layout(rows: list[list[str]], default_family: str,
                        footnotes: dict[str, str] | None = None,
                        spans: list | None = None,
-                       carry: dict | None = None) -> list[dict] | None:
+                       carry: dict | None = None,
+                       boxes: list | None = None) -> list[dict] | None:
     """One column per model, attributes down the rows.
+
+    `boxes` は行ごとのセルの矩形。見出しが複数の列にまたがる型番を見分けるのに使う
+    （`split_columns`）。
 
     `carry` は**同じ比較表の前のページ**から持ち越す状態。ページを跨いだ表を
     `pdfplumber` は別々の表として返すので、これが無いと継続ページは
@@ -492,6 +544,8 @@ def read_column_layout(rows: list[list[str]], default_family: str,
         if not columns:
             return None
         start = 0
+        by_part = carry.get("extents") or {}
+        extents = {col: by_part[part] for col, part in columns.items() if part in by_part}
     else:
         families = (family_row(header) or []) + [default_family] * len(rows[header])
         columns = {}
@@ -504,6 +558,10 @@ def read_column_layout(rows: list[list[str]], default_family: str,
         if len(columns) < 2:
             return None
         start = header + 1
+        heads = boxes[header] if boxes and header < len(boxes) else []
+        extents = {col: (heads[col][0], heads[col][2]) for col in columns
+                   if col < len(heads) and heads[col]}
+    halves = split_columns(columns, extents, spans)
 
     products = {col: {"part_number": pn, "attributes": {}} for col, pn in columns.items()}
     # **見出しは1列とは限らない。** 型番の列より左にある列は全部見出しで、
@@ -540,7 +598,8 @@ def read_column_layout(rows: list[list[str]], default_family: str,
         # 必ずどれかの型番の欄に値を持つ。値が空で見出しだけある行は、
         # ページ境界で切れたセルの尻尾（F-19b）——CH32H417 の
         # `USBHS (USB` に続く `2.0)` がこれで、前のラベルに継ぐのが正しい。
-        if any(cells) and not any(values):
+        if any(cells) and not any(values) and not any(
+                flatten(row[sub]) for sub in halves if sub < len(row)):
             if not last_label:
                 continue
             for level, cell in enumerate(cells):
@@ -592,11 +651,20 @@ def read_column_layout(rows: list[list[str]], default_family: str,
                 # これにだけ効かせる——その型番の欄に書いてある値なら、脚注が
                 # 名指ししていても資料がそう書いたということなので落とせない。
                 products[col].setdefault("_filled", set()).add(label)
+            # 見出しがまたがる右側の列。空欄は左と同じなので、書いてある値だけを持つ。
+            for position, sub in enumerate(sorted(s for s, c in halves.items() if c == col)):
+                own = products[col].setdefault("_split", [])
+                if len(own) <= position:
+                    own.append({})
+                text = flatten(row[sub]) if sub < len(row) else ""
+                if text:
+                    own[position][label] = spread = text
 
     # 次の表が続きだったときに渡す状態。
     carry["parts"] = list(columns.values())
     carry["labels"] = list(carried)
     carry["last_label"] = last_label
+    carry["extents"] = {columns[col]: extent for col, extent in extents.items()}
     if spans:
         carry["columns"] = [(spans[col], part) for col, part in sorted(columns.items())
                             if col < len(spans) and spans[col]]
@@ -635,7 +703,8 @@ def extract(source) -> tuple[list[dict], list[str]]:
             if not found:
                 layout = "column"
                 found = read_column_layout(rows, title, notes_here,
-                                           column_spans(table), carry)
+                                           column_spans(table), carry,
+                                           [row.cells for row in table.rows])
                 if found:
                     carry["page"] = pno
             for product in found or ():
@@ -647,8 +716,8 @@ def extract(source) -> tuple[list[dict], list[str]]:
             # ページ境界で切れたラベルは、前のページに書いたものを直す。
             for old_label, new_label in carry.pop("renames", []):
                 for target in products + found:
-                    for key in ("attributes", "_groups"):
-                        holder = target.get(key)
+                    for holder in (target.get("attributes"), target.get("_groups"),
+                                   *(target.get("_split") or ())):
                         if holder and old_label in holder:
                             holder[new_label] = holder.pop(old_label)
                     filled = target.get("_filled")
@@ -671,6 +740,11 @@ def extract(source) -> tuple[list[dict], list[str]]:
                                 product.get("_footnotes") or {})
                             existing.setdefault("_filled", set()).update(
                                 product.get("_filled") or set())
+                            for position, own in enumerate(product.get("_split") or ()):
+                                held = existing.setdefault("_split", [])
+                                if len(held) <= position:
+                                    held.append({})
+                                held[position].update(own)
                     continue
                 seen.add(key)
                 product["_source"] = {"page": pno, "layout": layout}

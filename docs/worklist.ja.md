@@ -55,7 +55,7 @@ README自動生成の対象は**データシートとEVTを持つ12リポジト�
 - [x] ✅ **A6 機能フラグ（USB/Ethernet/CAN/PD/DVP…）** — `evidence/features.csv`新設（2026-08-23）。比較表からは作れない（[調査結果はarchive](worklist-archive.ja.md)）ので、**機能説明章の節見出し**を採った。節番号は言語に依らないので中英が厳密に対応する
 - [x] ✅ **A7 メモリマップ** — `index/memory_map.csv`新設（2026-08-23）。**DS 1.2章ではなくEVTヘッダーの`*_BASE`から**。相対の連鎖を解く処理は`extract_addresses`が既に持っていた
 - [x] ✅ **A8 書き込み方式** — **A6の副産物**（2026-08-23）。`1-wire Serial Debug Interface (SDI)`／`2-wire SDI Serial Debug Interface`が節見出しとして立っているので、`curated/`への手書きは不要だった
-- [x] ✅ **A10 型番×能力の縦持ち索引** — `index/capabilities.csv`新設（2026-08-29。1,772行）。`evidence/product_attributes.csv`（154種類の綴り・1,779行）**だけ**から作る。`index/parts.csv`は横長なので比較表の属性を13列しか持てず、残りは綴りを知っている人しか引けなかった。属性→能力の対応は**総当たりの辞書**（`pipeline/build/build_capabilities.py`の`CAPABILITIES`）で、regex で畳まないのは`adc`（チャネル数）と`adc_unit`（ユニット数）のように**似た綴りで意味が違う**ものが混ざるため。辞書に無い属性が現れたら生成が落ちる。`stated`列が資料の言い方（`count`＝素の整数1,182行／`marker`＝`√`160行／`text`＝`8+2`等365行）を言い、`count`が入るのは`stated=count`のときだけで**数える規則は当てない**。**新しい PDF は読んでいない**（既存の証拠の並べ替え）
+- [x] ✅ **A10 型番×能力の縦持ち索引** — `index/capabilities.csv`新設（2026-08-29。1,771行）。`evidence/product_attributes.csv`（154種類の綴り・1,778行）**だけ**から作る。`index/parts.csv`は横長なので比較表の属性を13列しか持てず、残りは綴りを知っている人しか引けなかった。属性→能力の対応は**総当たりの辞書**（`pipeline/build/build_capabilities.py`の`CAPABILITIES`）で、regex で畳まないのは`adc`（チャネル数）と`adc_unit`（ユニット数）のように**似た綴りで意味が違う**ものが混ざるため。辞書に無い属性が現れたら生成が落ちる。`stated`列が資料の言い方（`count`＝素の整数1,182行／`marker`＝`√`160行／`text`＝`8+2`等365行）を言い、`count`が入るのは`stated=count`のときだけで**数える規則は当てない**。**新しい PDF は読んでいない**（既存の証拠の並べ替え）
 - [x] ✅ **A9 割り込みベクタ表** — `index/interrupts.csv`新設（2026-08-23）。**RM側と書いたのは材料の見落とし**で、EVTヘッダーの`IRQn_Type`列挙が番号・名前・説明を全部持っている。variantで番号が入れ替わるので`#if`の条件を`condition`列に持つ
 
 ## B. README生成
@@ -1923,6 +1923,18 @@ ArduinoCore-CH32RV の [core] セッションから受領した。根拠は同 r
 - **測った12台と、消す・書く・読み直すが通った最後の単位**（[core] の追記、2026-12-09）: CH32V003F4P6（15K）・CH32V006K8U6（61K）・CH32V103R8T6（63K）・CH32V203C8T6（220K）・CH32V205RCT6（252K）・CH32V307VCT6（476K）・CH32V407WEU6（988K）・CH32X035C8T6（61K）・CH32X315MCU6（476K）・CH32L103C8T6（63K）・CH32H417QEU6（952K、8K 単位）・CH32M030G8R7（63K）。**2026-12-10 に反映した**: 書き込みの記録は `curated/device-ids-measured.json` の `flash_verified` から新しい `curated/flash-measured.json` の `programmed` に移した。device_ids の12行の note が「flash programming verified」になる（ID を測っていない6行にも付く。ID の確度は reference のまま）。flash_program_method の12 family すべての basis に `measured:arduinocore-ch32rv(...)` が入った。
 - まとめ: zero-wait の境目はリンクの大きさ（比較表の Flash）と同じだった。ESIG の FLACAP は、V307（288K）・
   V407（576K）・M030（16K）・X315（読めない）の4系列で、容量とも境目とも合わない。
+
+## 2026-12-26 CH32V203F8U6 の I2C と USB（[core] の指摘）
+
+`F8U6` に `F8P6` の値が入っていた。比較表は `F8x6` の見出しを2列にまたがらせ、I2C・USBD・USBHD・封装の行だけを
+左（TSSOP20＝F8P6）と右（QFN20＝F8U6）に割る。`extract_products` は見出しのある列だけを読み、右を黙って捨てていた。
+
+- 正しい値: F8U6 は USBD 1・USBHD 無し・I2C 無し（中文版 p.4・英語版 p.7。画像でも確認）。pin 表の `USBDM`/`USBDP` と合う
+- `extract_products.split_columns` が見出しの幅の中にある列を読み、`build_tables.column_for` が封装の合う側を選ぶ。
+  決められないときは、左右で違う行を載せない
+- 同じ形の列は34文書でここだけ。動いたのは F8U6 の行だけ（product_attributes 1,779→1,778、capabilities 1,772→1,771）
+- `check_tables` の `usb_controllers_have_pins`: V20x の `usbd`／`usbhd` に、対応する端子が pin 表にあること
+- pin 表は封装の間で共用なので、F8U6 の `pinout` には製品表に無い I2C2・CAN1 の信号が残る
 
 ## 2026-12-26 CH32X035 の USB Host の受信応答ビット（[core] の報告）
 

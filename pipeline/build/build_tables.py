@@ -314,10 +314,42 @@ def as_bytes(value: str) -> str:
     return str(int(m.group(1)) * scale)
 
 
+def column_for(part: str, columns: list[dict]) -> dict:
+    """The attributes of the sub-column that describes this order model.
+
+    CH32V203's comparison table heads two sub-columns with one `F8x6` and splits the
+    rows that differ by package (I2C, USBD, USBHD, package). The package row says
+    which side is which, and the part number's package letter picks it. If that does
+    not single one out, the rows on which the sides disagree are left out rather
+    than taken from the wrong one.
+
+    >>> sides = [{"SPI": "1", "I2C": "1", "Package": "TSSOP20"}, {"SPI": "1", "I2C": "-", "Package": "QFN20"}]
+    >>> column_for("CH32V203F8P6", sides)
+    {'SPI': '1', 'I2C': '1', 'Package': 'TSSOP20'}
+    >>> column_for("CH32V203F8U6", sides)
+    {'SPI': '1', 'I2C': '-', 'Package': 'QFN20'}
+    >>> column_for("CH32V203F8T6", sides)
+    {'SPI': '1'}
+    """
+    if len(columns) == 1:
+        return dict(columns[0])
+    letter = PACKAGE_LETTER.get(part[-2]) if FULL_PART.match(part) else None
+    hits = [c for c in columns
+            if letter and select_package(normalise(c).get("package"), letter)]
+    if len(hits) == 1:
+        return dict(hits[0])
+    return {label: value for label, value in columns[0].items()
+            if all(c.get(label) == value for c in columns)}
+
+
 def read_edition(datasheet: Path) -> tuple[dict, dict, dict, dict]:
-    """One edition's products, ordering rows, footnotes and row groups."""
+    """One edition's products, ordering rows, footnotes and row groups.
+
+    A product's attributes are a list: one entry per sub-column under its heading,
+    almost always just one (`column_for` picks).
+    """
     found = extract_products.extract(datasheet)[0]
-    products = {p["part_number"]: p["attributes"] for p in found}
+    products = {p["part_number"]: extract_products.split_attributes(p) for p in found}
     # 脚注と、横から流れてきた項目の名前。例外の判定に両方要る。
     footnotes = {p["part_number"]: (p.get("_footnotes") or {},
                                    p.get("_filled") or set()) for p in found}
@@ -406,8 +438,8 @@ def select_package(value: str | None, family: str | None) -> str | None:
 
     A wildcard column's package cell describes the whole group -- CH32V203C6x6
     lists "LQFP48、QFN48X7" -- so the part-number letter picks which alternative
-    is this part's. No unique fit means the cell says nothing about this part
-    (the F8x6 cell states only TSSOP20, leaving F8U6 to the ordering table).
+    is this part's. No unique fit means the cell says nothing about this part.
+    (A heading over two sub-columns, like F8x6, is settled before this by `column_for`.)
     """
     if not value or not family:
         return None
@@ -488,13 +520,17 @@ def build_rows(family: Path, datasheet_name: str, dims: dict) -> list[dict]:
         for products, notes, groups in ((en_products, en_notes, en_groups),
                                         (zh_products, zh_notes, zh_groups)):
             if short in products:
-                attributes = products.pop(short)
+                columns = products.pop(short)
                 marks = notes.get(short, {})
                 headings = groups.pop(short, {})
                 for long in longs:
-                    products.setdefault(long, dict(attributes))
+                    products.setdefault(long, columns)
                     notes.setdefault(long, marks)
                     groups.setdefault(long, dict(headings))
+    # 見出しが複数の列にまたがる型番は、封装の合う列を選ぶ（展開が済んだここで初めて決まる）。
+    for products in (en_products, zh_products):
+        for part, columns in products.items():
+            products[part] = column_for(part, columns)
     # **脚注が名指しした型番からは、横流しされた値を外す。** 比較表は同じ値が
     # 続く列を結合し、外れる型番を脚注で断る（`-40℃～85℃（3）` の注 3 が
     # 「CH32V303RCT7 は -40℃～105℃」）。注文型番が揃ったこの時点で初めて、

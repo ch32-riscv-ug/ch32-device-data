@@ -61,16 +61,16 @@ Only the 36 rows that differ between these 13 products; the other 1 are the same
 | TKEY | - | - | - | - | 10 | - | - | - | - | - | - | - | - |
 | Communication interface SPI | 1 | 1 | 2 | 2 | - | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
 | OPA | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
-| Communication interface I2C | 1 | 1 | 2 | 2 | - | - | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
+| Communication interface I2C | 1 | 1 | 2 | 2 | - | - | 1 | - | 1 | 1 | 1 | 1 | 2 |
 | Communication interface CAN | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | 1 | 1 | 1 | 1 |
+| USBD | 1 | 1 | 1 | 1 | - | 1 | - | 1 | 1 | 1 | 1 | 1 | 1 |
 | CMP | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
-| USBD | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | 1 | 1 | 1 | 1 |
-| USBHD | 1 | 1 | 1 | 1 | - | - | 1 | 1 | - | 1 | - | 1 | 1 |
-| USART | - | - | - | - | 8 | - | - | - | - | - | - | - | - |
+| USBHD | 1 | 1 | 1 | 1 | - | - | 1 | - | - | 1 | - | 1 | 1 |
 | CPU clock speed | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | - | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz |
+| USART | - | - | - | - | 8 | - | - | - | - | - | - | - | - |
 | SPI | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
-| I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | Code FLASH, total (bytes) | 224K | 224K | 224K | 224K | - | 224K | 224K | 224K | 224K | 224K | 224K | 224K | 480K |
+| I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | CAN | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | QSPI | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | Ethernet | - | - | - | - | - | - | - | - | - | - | - | - | 10M |
@@ -102,17 +102,17 @@ Only the 36 rows that differ between these 13 products; the other 1 are the same
 | TKEY | - | - | - | - | 10 | - | - | - | - | - | - | - | - |
 | Communication interface SPI | 1 | 1 | 2 | 2 | - | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
 | OPA | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
-| Communication interface I2C | 1 | 1 | 2 | 2 | - | - | 1 | 1 | 1 | 1 | 1 | 1 | 2 |
+| Communication interface I2C | 1 | 1 | 2 | 2 | - | - | 1 | - | 1 | 1 | 1 | 1 | 2 |
 | Communication interface CAN | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | 1 | 1 | 1 | 1 |
+| USBD | 1 | 1 | 1 | 1 | - | 1 | - | 1 | 1 | 1 | 1 | 1 | 1 |
 | CMP | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
-| USBD | 1 | 1 | 1 | 1 | - | 1 | - | - | 1 | 1 | 1 | 1 | 1 |
-| USBHD | 1 | 1 | 1 | 1 | - | - | 1 | 1 | - | 1 | - | 1 | 1 |
-| USART | - | - | - | - | 8 | - | - | - | - | - | - | - | - |
+| USBHD | 1 | 1 | 1 | 1 | - | - | 1 | - | - | 1 | - | 1 | 1 |
 | CPU clock speed | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | - | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz | Max: 144MHz |
-| SPI | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
+| USART | - | - | - | - | 8 | - | - | - | - | - | - | - | - |
 | Rated voltage | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V | 3.3V |
-| I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
+| SPI | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | Code FLASH, total (bytes) | 224K | 224K | 224K | 224K | - | 224K | 224K | 224K | 224K | 224K | 224K | 224K | 480K |
+| I2C | - | - | - | - | 2 | - | - | - | - | - | - | - | - |
 | CAN | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | QSPI | - | - | - | - | 1 | - | - | - | - | - | - | - | - |
 | Ethernet | - | - | - | - | - | - | - | - | - | - | - | - | 10M |
