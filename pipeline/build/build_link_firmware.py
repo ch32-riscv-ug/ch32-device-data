@@ -312,7 +312,10 @@ def main() -> int:
 
 
 def merge_history(current: list[dict]) -> list[dict]:
-    """過去の配布物の行を足し、今の ZIP にもある行には入っていた配布物を書き足す。
+    """MounRiver の配布物の行を足し、今の ZIP にもある行には入っていた配布物を書き足す。
+
+    `current` は「WCH-LinkUtility の ZIP が今配っているか」なので、MounRiver のパックが先に
+    配った新しい版（2026-12-23 の LinkE 2.24）も `no` になる。
 
     1 つのファイル（sha256）につき 1 行。版（wcfg_version）は**最初に入っていた配布物**のもの:
     MRS 1.8.x の wchlink.wcfg は全 device に同じ数（組の版）を書いていて、同じファイルに

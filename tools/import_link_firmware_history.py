@@ -61,6 +61,18 @@ def releases() -> dict[str, tuple[str, str]]:
     return found
 
 
+def component(rid: str) -> tuple[str, str]:
+    """部品パック（`WCH_windows_<日時>.zip`）の (ファイル名, 公開日)。
+
+    API の一覧は最新のパックしか出さないが、過去の resourceId からも URL は引ける。
+    公開日は一覧の外では分からないので、ファイル名の日時から取る。"""
+    name = str(api("fetchRecentComponentsUrl", resourceId=rid)).split("?")[0].rsplit("/", 1)[-1]
+    m = re.search(r"_(\d{4})(\d\d)(\d\d)\d{6}\.zip$", name)
+    if not m:
+        raise SystemExit(f"resourceId={rid}: 部品パックの名前から日付を読めない（{name}）")
+    return name, "-".join(m.groups())
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--archive", type=Path, default=paths.REPO.parent / "wch-binary-archive")
@@ -76,6 +88,8 @@ def main() -> int:
             skipped.add(f"{r['package']}-{r['version']}（API の配布物ではない）")
             continue
         rid = m.group(1)
+        if rid not in known and "fetchRecentComponentsUrl" in r["source"]:
+            known[rid] = component(rid)
         if rid not in known:
             raise SystemExit(f"{r['package']}-{r['version']}: resourceId={rid} を API が今は返さない")
         name, released = known[rid]

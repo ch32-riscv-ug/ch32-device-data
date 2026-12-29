@@ -1924,6 +1924,16 @@ ArduinoCore-CH32RV の [core] セッションから受領した。根拠は同 r
 - まとめ: zero-wait の境目はリンクの大きさ（比較表の Flash）と同じだった。ESIG の FLACAP は、V307（288K）・
   V407（576K）・M030（16K）・X315（読めない）の4系列で、容量とも境目とも合わない。
 
+## 2026-12-29 WCH-LinkE のファーム 2.24（MounRiver の部品パック）
+
+`link_firmware` に LinkE の 2.24（wcfg 44、組 v45）の2ファイルを足した（86→88行）。出所は MounRiver の
+`WCH_windows_20261223112609.zip`（部品パック 55）。ほかの8ファイルは v40 の組と同じ。
+
+- WCH のサイトの WCH-LinkUtility の ZIP は 12-29 の時点でまだ 2.23。`current` は「この ZIP が今配っているか」なので
+  2.24 は `no`。最新かどうかは `reported_version` で見る（列の説明に書いた）
+- 2.24 で何が変わったかと、実機での動作は確かめていない
+- ⬜ **残り: 部品パック 54（12-11）の `WCH-Firmware_V42.zip` に、表に無い LinkE の 2ファイル（wcfg 41＝2.21）がある**
+
 ## 2026-12-26 CH32V307 の Standby の RAM 保持（[core] の報告）
 
 `errata` に `v307-standby-ram-bits-read-zero` を足した（33→34行）。CH32V307VCT6（chip ID `0x30700528`）1個の実測で、
