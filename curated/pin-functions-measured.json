@@ -1,0 +1,16 @@
+{
+  "_comment": "Alternate-function routes measured on physical silicon where the datasheet editions disagree. pipeline/extract/datasheet/extract_pin_tables.py adds the measurement to the basis of the `conflict` rows of that datasheet, pad, signal and route as `measured:<date>(<part>;<method>;<record>)`; the row stays `conflict` because the editions still disagree. Only a route that the row already carries can be measured here: this file never creates or changes a route, and generation stops when an entry matches no conflict row (the documents were revised, so the entry has done its work).",
+  "measured": [
+    {
+      "datasheet": "CH32H417DS0.PDF",
+      "pad": "PC1",
+      "signal": "SAI_SD_A",
+      "route": "af-6",
+      "part": "CH32H417QEU6",
+      "method": "af-sweep",
+      "date": "2026-12-31",
+      "how": "SAI ran as an SPDIF output on one CH32H417QEU6 and the edges on PC1 were counted for 5 ms with each AF: AF5 0, AF6 14911, AF7 0, AF8 0. PE6, which both editions give as AF6, also toggled only with AF6 (14906). The zh datasheet V2.0 says AF6, the en datasheet V1.9 says AF7. The pin table covers H415, H416 and H417 together; only the QEU6 was measured.",
+      "record": "ch32rv [core] report 2026-12-31"
+    }
+  ]
+}

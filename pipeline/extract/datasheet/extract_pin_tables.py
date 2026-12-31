@@ -580,6 +580,34 @@ def apply_grid_corrections(fn_rows: list[dict]) -> list[dict]:
     return fn_rows
 
 
+def apply_measured(fn_rows: list[dict], facts: list[dict]) -> None:
+    """curated/pin-functions-measured.json の実測を、版が食い違う行の basis に足す。
+
+    **値も確度も変えない**（資料の食い違いは残る）。当たる行が無ければ止まる——資料が
+    改版されて食い違いが解けたら、その項目は役目を終えている。
+
+    >>> row = {"datasheet": "A.PDF", "pad": "PC1", "signal": "S", "route": "af-6",
+    ...        "confidence": "conflict", "basis": "pin-table:zh+!pin-table:en(route=af-7)"}
+    >>> fact = {"datasheet": "A.PDF", "pad": "PC1", "signal": "S", "route": "af-6", "part": "P",
+    ...         "method": "af-sweep", "date": "2026-12-31", "record": "R"}
+    >>> apply_measured([row], [fact]); row["basis"]
+    'pin-table:zh+measured:2026-12-31(P;af-sweep;R)+!pin-table:en(route=af-7)'
+    >>> apply_measured([], [fact])
+    Traceback (most recent call last):
+    SystemExit: pin-functions-measured.json: A.PDF PC1 S af-6 に当たる conflict の行が無い
+    """
+    for fact in facts:
+        key = [fact[c] for c in ("datasheet", "pad", "signal", "route")]
+        hits = [r for r in fn_rows if r["confidence"] == "conflict"
+                and [r[c] for c in ("datasheet", "pad", "signal", "route")] == key]
+        if not hits:
+            raise SystemExit(f"pin-functions-measured.json: {' '.join(key)} に当たる conflict の行が無い")
+        term = f"measured:{fact['date']}({fact['part']};{fact['method']};{fact['record']})"
+        for row in hits:
+            head, mark, dissent = row["basis"].partition("+!")
+            row["basis"] = f"{head}+{term}{mark}{dissent}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=None, help="override the output directory (tests)")
@@ -680,6 +708,9 @@ def main() -> int:
               file=sys.stderr)
 
     fn_rows = apply_grid_corrections(fn_rows)
+    facts = json.loads((paths.CURATED / "pin-functions-measured.json").read_text(encoding="utf-8"))
+    read = {datasheet for _, datasheet in products}
+    apply_measured(fn_rows, [f for f in facts["measured"] if f["datasheet"] in read])
     pin_rows.sort(key=lambda r: (r["part_number"], pin_key(r["pin"]), r["pad"]))
     fn_rows.sort(key=lambda r: (r["part_number"], r["pad"], r["signal"], r["route"]))
     for name, rows, columns in (("pins", pin_rows, PIN_COLUMNS),

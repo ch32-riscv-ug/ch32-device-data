@@ -347,7 +347,7 @@ CH32H415REU6,PC1,LTDC_G5,af-14,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H41
 CH32H415REU6,PC1,PC1,main,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
 CH32H415REU6,PC1,PIOC_IO0,af-7,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
 CH32H415REU6,PC1,QSPI2_SCSXN,af-10,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
-CH32H415REU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+!pin-table:en(route=af-7),2-1-3,CH32H417DS0.PDF
+CH32H415REU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7),2-1-3,CH32H417DS0.PDF
 CH32H415REU6,PC1,SDIO_CK,af-11,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
 CH32H415REU6,PC1,SPI2_MOSI,af-5,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
 CH32H415REU6,PC1,TIM5_CH1,af-2,confirmed,pin-table:zh+pin-table:en,2-1-3,CH32H417DS0.PDF
@@ -857,7 +857,7 @@ CH32H416RDU6,PC1,LTDC_G5,af-14,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H41
 CH32H416RDU6,PC1,PC1,main,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
 CH32H416RDU6,PC1,PIOC_IO0,af-7,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
 CH32H416RDU6,PC1,QSPI2_SCSXN,af-10,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
-CH32H416RDU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+!pin-table:en(route=af-7),2-1-2,CH32H417DS0.PDF
+CH32H416RDU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7),2-1-2,CH32H417DS0.PDF
 CH32H416RDU6,PC1,SDIO_CK,af-11,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
 CH32H416RDU6,PC1,SPI2_MOSI,af-5,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
 CH32H416RDU6,PC1,TIM5_CH1,af-2,confirmed,pin-table:zh+pin-table:en,2-1-2,CH32H417DS0.PDF
@@ -1479,7 +1479,7 @@ CH32H417MEU6,PC1,LTDC_G5,af-14,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H41
 CH32H417MEU6,PC1,PC1,main,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417MEU6,PC1,PIOC_IO0,af-7,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417MEU6,PC1,QSPI2_SCSXN,af-10,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
-CH32H417MEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
+CH32H417MEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
 CH32H417MEU6,PC1,SDIO_CK,af-11,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417MEU6,PC1,SDRAM_WE_N,af-15,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417MEU6,PC1,SPI2_MOSI,af-5,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
@@ -2614,7 +2614,7 @@ CH32H417QEU6,PC1,LTDC_G5,af-14,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H41
 CH32H417QEU6,PC1,PC1,main,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417QEU6,PC1,PIOC_IO0,af-7,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417QEU6,PC1,QSPI2_SCSXN,af-10,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
-CH32H417QEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
+CH32H417QEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
 CH32H417QEU6,PC1,SDIO_CK,af-11,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417QEU6,PC1,SDRAM_WE_N,af-15,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417QEU6,PC1,SPI2_MOSI,af-5,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
@@ -4955,7 +4955,7 @@ CH32H417WEU6,PC1,LTDC_G5,af-14,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H41
 CH32H417WEU6,PC1,PC1,main,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417WEU6,PC1,PIOC_IO0,af-7,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417WEU6,PC1,QSPI2_SCSXN,af-10,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
-CH32H417WEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
+CH32H417WEU6,PC1,SAI_SD_A,af-6,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7),2-1-1,CH32H417DS0.PDF
 CH32H417WEU6,PC1,SDIO_CK,af-11,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417WEU6,PC1,SDRAM_WE_N,af-15,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF
 CH32H417WEU6,PC1,SPI2_MOSI,af-5,confirmed,pin-table:zh+pin-table:en,2-1-1,CH32H417DS0.PDF

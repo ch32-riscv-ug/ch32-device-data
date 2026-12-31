@@ -1,5 +1,5 @@
 {
-  "_comment": "Register field positions measured on physical silicon where the device header and the reference manual disagree. pipeline/extract/rm/extract_registers.py appends the measurement to the evidence row's basis as `<method>:<probe>(=<bits>)`; the row stays `conflict` because the documents still disagree. pipeline/build/build_index.py adopts the measured bits in index/registers.csv (the same rule as F-41, where the index takes the RM grid's value). This file never creates a field; it only settles a position a document already states. An entry with \"writable\": false (and no bits) records that a field both documents define could not be written on silicon: the evidence row gets `!<method>:<probe>(writable=0)` and becomes `conflict`, and the index keeps the documented bits.",
+  "_comment": "Register field positions measured on physical silicon where a document (the device header or the reference manual) states another position. pipeline/extract/rm/extract_registers.py puts the measured bits and mask in the evidence row (index/registers.csv carries them on), adds the measurement to the basis as `<method>:<probe>(bits=<bits>)` and marks each document that says otherwise as `!<source>(bits=<bits>)`; the row is `conflict` as long as any document disagrees, including when the header and the manual agree with each other but not with silicon. This file never creates a field; it only settles the position of a field a document already names. An entry with \"writable\": false (and no bits) records that a field both documents define could not be written on silicon: the evidence row gets `!<method>:<probe>(writable=0)` and becomes `conflict`, and the row keeps the documented bits.",
   "measured": [
     {
       "family": "CH32L103",
@@ -44,6 +44,28 @@
       "date": "2026-11-19",
       "how": "see HYS1_H",
       "record": "ch32rv [core] report 2026-11-19 (CH32V205RCT6, CMP_KEY unlock, write/readback of CMP_CTLR)"
+    },
+    {
+      "family": "CH32V307",
+      "register": "RNG_CR",
+      "field": "RNGEN",
+      "bits": "2:1",
+      "method": "write-readback",
+      "probe": "ch32rv",
+      "date": "2026-12-31",
+      "how": "On one CH32V307VCT6 bit 1 of RNG_CR can be written and read back, and it acts as it does on H417, whose EVT header and RM V1.9 define RNGEN as bits 2:1. Duplicates among raw 32-bit words read back to back, 10 sets of 4096 (out of 40960): bit 2 only (0x4) 29867, both (0x6) 714, bit 1 only (0x2) 25362. H417: 26788, 443, 30976. The header ch32v30x.h (0x4) and CH32FV2x_V3xRM (zh p.525, en p.595) name bit 2 alone.",
+      "record": "ch32rv [core] report 2026-12-31 (one CH32V307VCT6, one CH32V407, one CH32H417QEU6; ArduinoCore-CH32RV cores/arduino/ch32rv_rng.c and CHANGELOG)"
+    },
+    {
+      "family": "CH32V407",
+      "register": "RNG_CR",
+      "field": "RNGEN",
+      "bits": "2:1",
+      "method": "measured",
+      "probe": "ch32rv",
+      "date": "2026-12-31",
+      "how": "Same count on one CH32V407: bit 2 only 29969, both 578, bit 1 only 29247 (out of 40960). The header ch32v4x7.h says 0x6; CH32V407RM (zh p.512, en p.577) names bit 2 alone.",
+      "record": "ch32rv [core] report 2026-12-31 (one CH32V307VCT6, one CH32V407, one CH32H417QEU6; ArduinoCore-CH32RV cores/arduino/ch32rv_rng.c and CHANGELOG)"
     }
   ]
 }

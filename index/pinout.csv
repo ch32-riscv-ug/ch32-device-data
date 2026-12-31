@@ -55,7 +55,7 @@ CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,I2S2,SD,I2S2_SD,af-5,,,5,,confirm
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,LTDC,G5,LTDC_G5,af-14,,,14,,confirmed,pin-table:zh+pin-table:en
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,PIOC,IO0,PIOC_IO0,af-7,,,7,,confirmed,pin-table:zh+pin-table:en
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,QSPI2,SCSXN,QSPI2_SCSXN,af-10,,,10,,confirmed,pin-table:zh+pin-table:en
-CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+!pin-table:en(route=af-7)
+CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7)
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,SDIO,CK,SDIO_CK,af-11,,,11,,confirmed,pin-table:zh+pin-table:en
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,SPI2,MOSI,SPI2_MOSI,af-5,,,5,,confirmed,pin-table:zh+pin-table:en
 CH32H415REU6,CH32H415,CH32H417,10,PC1,C,1,gpio,TIM5,CH1,TIM5_CH1,af-2,,,2,,confirmed,pin-table:zh+pin-table:en
@@ -589,7 +589,7 @@ CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,I2S2,SD,I2S2_SD,af-5,,,5,,confirm
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,LTDC,G5,LTDC_G5,af-14,,,14,,confirmed,pin-table:zh+pin-table:en
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,PIOC,IO0,PIOC_IO0,af-7,,,7,,confirmed,pin-table:zh+pin-table:en
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,QSPI2,SCSXN,QSPI2_SCSXN,af-10,,,10,,confirmed,pin-table:zh+pin-table:en
-CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+!pin-table:en(route=af-7)
+CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7)
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,SDIO,CK,SDIO_CK,af-11,,,11,,confirmed,pin-table:zh+pin-table:en
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,SPI2,MOSI,SPI2_MOSI,af-5,,,5,,confirmed,pin-table:zh+pin-table:en
 CH32H416RDU6,CH32H416,CH32H417,11,PC1,C,1,gpio,TIM5,CH1,TIM5_CH1,af-2,,,2,,confirmed,pin-table:zh+pin-table:en
@@ -1091,7 +1091,7 @@ CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,I2S2,SD,I2S2_SD,af-5,,,5,,confirm
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,LTDC,G5,LTDC_G5,af-14,,,14,,confirmed,pin-table:zh+pin-table:en
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,PIOC,IO0,PIOC_IO0,af-7,,,7,,confirmed,pin-table:zh+pin-table:en
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,QSPI2,SCSXN,QSPI2_SCSXN,af-10,,,10,,confirmed,pin-table:zh+pin-table:en
-CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+!pin-table:en(route=af-7)
+CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7)
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SDIO,CK,SDIO_CK,af-11,,,11,,confirmed,pin-table:zh+pin-table:en
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SDRAM,WE_N,SDRAM_WE_N,af-15,,,15,,confirmed,pin-table:zh+pin-table:en
 CH32H417MEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SPI2,MOSI,SPI2_MOSI,af-5,,,5,,confirmed,pin-table:zh+pin-table:en
@@ -2106,7 +2106,7 @@ CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,I2S2,SD,I2S2_SD,af-5,,,5,,confirm
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,LTDC,G5,LTDC_G5,af-14,,,14,,confirmed,pin-table:zh+pin-table:en
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,PIOC,IO0,PIOC_IO0,af-7,,,7,,confirmed,pin-table:zh+pin-table:en
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,QSPI2,SCSXN,QSPI2_SCSXN,af-10,,,10,,confirmed,pin-table:zh+pin-table:en
-CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+!pin-table:en(route=af-7)
+CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7)
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,SDIO,CK,SDIO_CK,af-11,,,11,,confirmed,pin-table:zh+pin-table:en
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,SDRAM,WE_N,SDRAM_WE_N,af-15,,,15,,confirmed,pin-table:zh+pin-table:en
 CH32H417QEU6,CH32H417,CH32H417,27,PC1,C,1,gpio,SPI2,MOSI,SPI2_MOSI,af-5,,,5,,confirmed,pin-table:zh+pin-table:en
@@ -4408,7 +4408,7 @@ CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,I2S2,SD,I2S2_SD,af-5,,,5,,confirm
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,LTDC,G5,LTDC_G5,af-14,,,14,,confirmed,pin-table:zh+pin-table:en
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,PIOC,IO0,PIOC_IO0,af-7,,,7,,confirmed,pin-table:zh+pin-table:en
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,QSPI2,SCSXN,QSPI2_SCSXN,af-10,,,10,,confirmed,pin-table:zh+pin-table:en
-CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+!pin-table:en(route=af-7)
+CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SAI,SD_A,SAI_SD_A,af-6,,,6,,conflict,pin-table:zh+measured:2026-12-31(CH32H417QEU6;af-sweep;ch32rv [core] report 2026-12-31)+!pin-table:en(route=af-7)
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SDIO,CK,SDIO_CK,af-11,,,11,,confirmed,pin-table:zh+pin-table:en
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SDRAM,WE_N,SDRAM_WE_N,af-15,,,15,,confirmed,pin-table:zh+pin-table:en
 CH32H417WEU6,CH32H417,CH32H417,16,PC1,C,1,gpio,SPI2,MOSI,SPI2_MOSI,af-5,,,5,,confirmed,pin-table:zh+pin-table:en

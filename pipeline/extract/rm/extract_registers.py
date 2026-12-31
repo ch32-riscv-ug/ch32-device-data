@@ -773,17 +773,63 @@ def drop_absent(family: str, blocks: dict[str, tuple[str, int]]) -> dict[str, st
 
 
 def load_measured() -> dict[tuple[str, str, str], dict]:
-    """curated/register-fields-measured.json — 資料どうしが食い違う field の実測（2026-09-25）。
+    """curated/register-fields-measured.json — 資料と実機、または資料どうしが食い違う field の実測。
 
-    **行は作らない。** 資料が既に述べている field の位置を決めるためだけに効き、
-    証拠の行は `conflict` のまま `basis` に `<method>:<probe>(bits=<bits>)` が加わる。
-    索引（`pipeline/build/build_index.py`）がその位置を採る。
+    **行は作らない。** 資料が既に述べている field の位置を決めるためだけに効く
+    （`settle_measured`）。
     """
     path = REPO / "curated" / "register-fields-measured.json"
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
     return {(m["family"], m["register"], m["field"]): m for m in data.get("measured", [])}
+
+
+def bits_text(span: tuple[int, int]) -> str:
+    """(下位, 上位) → `hi:lo`、1 bit なら番号だけ。
+
+    >>> bits_text((1, 2)), bits_text((3, 3))
+    ('2:1', '3')
+    """
+    lo, hi = span
+    return str(lo) if lo == hi else f"{hi}:{lo}"
+
+
+def bits_span(bits: str) -> tuple[int, int]:
+    """`bits_text` の逆。
+
+    >>> bits_span("2:1"), bits_span("3")
+    ((1, 2), (3, 3))
+    """
+    hi, _, lo = bits.partition(":")
+    return int(lo or hi), int(hi)
+
+
+def settle_measured(evt: str, evt_span: tuple[int, int], rm: str,
+                    rm_span: tuple[int, int] | None, fact: dict) -> tuple[str, int, str, str]:
+    """実測の位置を採り、違うことを言う資料に `!` を付ける → (bits, mask, confidence, basis)。
+
+    行の `bits` と `basis` の `!` が同じ値を基準にするように、証拠の段で採る。資料が1つでも
+    実測と違えば `conflict`（header と RM が揃って違う V307 の `RNG_CR` の `RNGEN` も）。
+
+    >>> fact = {"method": "write-readback", "probe": "ch32rv", "bits": "2:1"}
+    >>> settle_measured("evt(a.h)", (2, 2), "rm:A.PDF", (2, 2), fact)
+    ('2:1', 6, 'conflict', 'write-readback:ch32rv(bits=2:1)+!evt(a.h)(bits=2)+!rm:A.PDF(bits=2)')
+    >>> settle_measured("evt(a.h)", (1, 2), "rm:A.PDF", (2, 2), fact)
+    ('2:1', 6, 'conflict', 'evt(a.h)+write-readback:ch32rv(bits=2:1)+!rm:A.PDF(bits=2)')
+    >>> settle_measured("evt(a.h)", (1, 2), "", None, fact)
+    ('2:1', 6, 'confirmed', 'evt(a.h)+write-readback:ch32rv(bits=2:1)')
+    """
+    span = bits_span(fact["bits"])
+    agree, differ = [], []
+    for source, said in ((evt, evt_span), (rm, rm_span)):
+        if said == span:
+            agree.append(source)
+        elif said:
+            differ.append(f"!{source}(bits={bits_text(said)})")
+    agree.append(f"{fact['method']}:{fact['probe']}(bits={fact['bits']})")
+    mask = ((1 << (span[1] - span[0] + 1)) - 1) << span[0]
+    return fact["bits"], mask, "conflict" if differ else "confirmed", "+".join(agree + differ)
 
 
 def main() -> int:
@@ -1012,6 +1058,7 @@ def main() -> int:
                 bits = "" if span is None else (f"{span[0]}" if span[0] == span[1]
                                                 else f"{span[1]}:{span[0]}")
                 confidence, basis = "reference", [evt_of.get(type_name, evt)]
+                rm_span = None
                 rm_access = rm_reset = access_confidence = access_basis = ""
                 said = manual.get((rm_key(register), field_key(fname))) if kind == "field" else None
                 if said:
@@ -1030,6 +1077,7 @@ def main() -> int:
                             access_basis = f"{zh_basis}+!{manual_en_name}:en(rm_access={en_access})"
                     rm_reset = "" if said.get("reset_value") is None else str(said["reset_value"])
                     lo, width = said["bit_offset"], said["bit_width"]
+                    rm_span = (lo, lo + width - 1)
                     if span and (lo, lo + width - 1) == span:
                         confidence = "confirmed"
                         basis.append(f"rm:{manual_name}")
@@ -1043,7 +1091,9 @@ def main() -> int:
                     confidence = "conflict"
                     basis.append(f"!{fact['method']}:{fact['probe']}(writable=0)")
                 elif fact:
-                    basis.append(f"{fact['method']}:{fact['probe']}(bits={fact['bits']})")
+                    bits, mask, confidence, settled = settle_measured(
+                        basis[0], span, f"rm:{manual_name}", rm_span, fact)
+                    basis = [settled]
                 fields_out.append({
                     "family": family, "register": register, "type": type_name,
                     "member": (f"{member['struct']}.{member['name']}"

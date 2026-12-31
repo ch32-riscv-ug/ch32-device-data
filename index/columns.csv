@@ -553,7 +553,7 @@ registers,field,Readable field name (type and register prefix dropped).,name,a `
 registers,define,EVT define spelling (e.g. `RCC_APB2PCENR_USART1EN`).,name,a `register` row,as-printed,data
 registers,kind,"`field` (a bit field), `value` (an enumerated value within a field), or `register` (a register the header gives no bit defines for: one row with the register alone; a register with bit defines appears only on its field and value rows).",enum(field|register|value),never empty,fixed,data
 registers,of_field,Parent field of a `value` row.,name,"not a `value` row, or no parent field",as-printed,data
-registers,bits,Bit position `hi:lo` or a single bit; a bench-measured position overrides the header where the documents disagree.,bits,"no bit defines, or the mask is zero or not contiguous",,data
+registers,bits,Bit position `hi:lo` or a single bit; a bench-measured position overrides the documents that state another one (they stay in basis with `!`).,bits,"no bit defines, or the mask is zero or not contiguous",,data
 registers,mask,Mask of the define.,hex,register has no bit defines,,data
 registers,value,"Value within the parent field (`mask >> lo`), for `value` rows.",integer,not a `value` row,,data
 registers,description,EVT one-line description of the define.,text,the header gives no description,prose,data
