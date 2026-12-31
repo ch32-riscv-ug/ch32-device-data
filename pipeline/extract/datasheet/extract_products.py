@@ -171,6 +171,43 @@ def nonzero_total_for(part: str, totals: list[tuple[str, bool, str]]) -> str:
     return max(rest, key=lambda x: len(x[0]))[1] if rest else ""
 
 
+# 比較表の `Code FLASH` が、BOOT 区まで足した量のことがある。CH32V007DS0 の中文版 V1.9 は
+# 列に `65K` と書き、注で内訳を断る:
+#
+#     注：2.内置62KB的Code FLASH和3328B的BOOT区。其中BOOT区可通过WCH-LinkUtility工具与62KB
+#           区域一起用于Code FLASH，即65KB Code FLASH
+#
+# BOOT 区を使うには WCH-LinkUtility での設定が要るので、既定で使えるのは 62KB。
+# 65K を `flash_bytes` に採ると linker script が BOOT 区へはみ出す。注の総量が列の値と
+# 一致するときだけ、列を 62K に直し、65K は別の見出しで残す。
+# 英語版はまだ改版されていない（62K のまま）。改版されたらその文に合わせて足す。
+BOOT_INCLUDED = {
+    "zh": re.compile(r"内置\s*(?P<own>\d+)\s*KB\s*的?\s*Code\s*FLASH\s*和\s*\d+\s*K?B\s*的?\s*BOOT\s*区"
+                     r".{0,120}?即\s*(?P<total>\d+)\s*KB\s*Code\s*FLASH"),
+}
+# 見出しに FLASH を入れると `flash_bytes` の別綴りに読まれて属性に残らない。
+BOOT_INCLUDED_LABEL = {"zh": "BOOT+Code area"}
+CODE_FLASH_LABEL = re.compile(r"^(?:Code\s*)?(?:FLASH|闪存)$", re.IGNORECASE)
+
+
+def read_boot_included(pages, lang: str) -> tuple[int, str, str] | None:
+    """(page_no, "62K", "65K") — BOOT 区を足した量を列に書く版の、内訳の注。
+
+    >>> note = ("2.内置62KB的Code FLASH和3328B的BOOT区。其中BOOT区可通过WCH-LinkUtility工具与62KB\\n"
+    ...         "区域一起用于Code FLASH，即65KB Code FLASH，具体可参考相关EVT。")
+    >>> read_boot_included([{"number": 2, "text": note}], "zh")
+    (2, '62K', '65K')
+    >>> read_boot_included([{"number": 2, "text": "内置62KB的Code FLASH和3328B的BOOT区。"}], "zh") is None
+    True
+    """
+    pattern = BOOT_INCLUDED.get(lang)
+    for page in pages[:MAX_PAGES] if pattern else ():
+        found = pattern.search(" ".join((page.get("text") or "").split()))
+        if found:
+            return page["number"], f"{found.group('own')}K", f"{found.group('total')}K"
+    return None
+
+
 def read_zero_wait(pages, lang: str) -> tuple[int, str] | None:
     """(page_no, "192K") — 脚注が言う零等待領域。無ければ None。
 
@@ -760,6 +797,17 @@ def extract(source) -> tuple[list[dict], list[str]]:
         notes.append(f"零等待領域は脚注にある（p.{page_no}）: {value}")
         for product in products:
             product["attributes"][ZERO_WAIT_LABEL[lang]] = value
+    boot = read_boot_included(pages, lang)
+    if boot:
+        page_no, own, total = boot
+        notes.append(f"Code FLASH の {total} は BOOT 区込み（p.{page_no}）: 既定は {own}")
+        for product in products:
+            attributes = product["attributes"]
+            for label in list(attributes):
+                if CODE_FLASH_LABEL.match(label.strip()) \
+                        and str(attributes[label]).strip().rstrip("B") == total:
+                    attributes[label] = own
+                    attributes[BOOT_INCLUDED_LABEL[lang]] = total
     totals = read_nonzero_totals(pages, lang)
     if totals:
         page_no, named = totals

@@ -1155,6 +1155,9 @@ def attribute_rows(rows: list[dict]) -> list[dict]:
 
     translations = load_translations()
     out = []
+    # 中文版にだけ列がある型番の分。英語の見出しの出所が無いので、最後に兄弟から借りる。
+    zh_only: list[tuple[dict, str]] = []
+    paired: dict[tuple[str, str], set[tuple[str, str]]] = collections.defaultdict(set)
     for row in rows:
         zh_attrs = row.pop("_zh_attrs", {}) or {}
         en_attrs = row.pop("_en_attrs", {}) or {}
@@ -1230,8 +1233,45 @@ def attribute_rows(rows: list[dict]) -> list[dict]:
                 "label_zh": label_zh, "label_en": label_en,
                 "confidence": confidence, "basis": basis,
             })
+            sheet = row.get("datasheet", "")
+            if zh_i is not None and en_i is not None and confidence == "confirmed":
+                paired[(sheet, squeezed(label_zh))].add((label_en, out[-1]["group"]))
+            elif not en_attrs:
+                zh_only.append((out[-1], sheet))
+    borrow_labels(zh_only, paired, translations["labels"])
     out.sort(key=lambda r: (r["part_number"], r["order"]))
     return out
+
+
+def squeezed(label: str) -> str:
+    """見出しの照合用の綴り。組版の空白と脚注の印を落とす（`高 级 定 时 器`・`X（1）`）。"""
+    return re.sub(r"\s", "", FOOTNOTE_TAIL.sub("", str(label)))
+
+
+def borrow_labels(zh_only: list[tuple[dict, str]], paired: dict, labels: dict) -> None:
+    """中文版にしか列が無い型番の属性名を、同じ資料の兄弟の対から付ける（その場で書き換える）。
+
+    片方の版だけが改版されて型番が増えると（CH32H417QFU6・CH32M007G8R7、2026-12-31）、
+    その型番には英語の見出しが無く、属性名が中文か手書きの訳になって、同じ行なのに
+    兄弟（`adtm`・`sram_core_1_hs_itcm`）と名前が違ってしまう。兄弟の行が両版の値の一致で
+    対になっているなら、同じ中文の見出しは同じ行なので、その英語の見出しを使う。
+    英語の見出しが1つに決まるときだけ。`label_en` は空のまま——この型番について英語版は
+    何も言っていない。
+
+    >>> row = {"part_number": "B", "attribute": "高_级", "label": "高 级", "group": "", "label_en": ""}
+    >>> borrow_labels([(row, "X.PDF")], {("X.PDF", "高级"): {("ADTM", "Timer")}}, {})
+    >>> row["attribute"], row["label"], row["group"], row["label_en"]
+    ('adtm', 'ADTM', 'Timer', '')
+    """
+    used: dict[str, set[str]] = collections.defaultdict(set)
+    for row, sheet in zh_only:
+        found = paired.get((sheet, squeezed(row.get("label_zh") or row["label"])), set())
+        if len(found) == 1:
+            label, group = next(iter(found))
+            row.update(attribute=attribute_name(label), label=translated(label, labels), group=group)
+        while row["attribute"] in used[row["part_number"]]:
+            row["attribute"] += "_"
+        used[row["part_number"]].add(row["attribute"])
 
 
 def errata_rows() -> list[dict]:

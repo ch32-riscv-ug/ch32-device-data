@@ -272,6 +272,34 @@ def reset_pad_for(part: str, rules: list[tuple[str, str]]) -> str | None:
     return None
 
 
+def expand_grades(columns: dict, functions: dict, other: dict) -> None:
+    """温度の桁を省いた見出しを、もう片方の版が書き分けた型番へ広げる（その場で書き換える）。
+
+    `V007E8R` は `V007E8R6` と `V007E8R7` の両方を指す（番号は同じ）。片方の版だけが
+    書き分けると鍵が合わず、同じ列どうしが照合されない。もう片方の版に同じ見出しが
+    無く、桁を足した見出しがあるときだけ広げる。
+
+    >>> t = ("CH32V007", 0)
+    >>> cols = {(t, "V007E8R"): {"variant": "V007E8R"}}; fns = {(t, "V007E8R", "PA1"): {("TIM", "")}}
+    >>> expand_grades(cols, fns, {(t, "V007E8R6"): {}, (t, "V007E8R7"): {}})
+    >>> sorted(k[1] for k in cols), sorted(k[1] for k in fns)
+    (['V007E8R6', 'V007E8R7'], ['V007E8R6', 'V007E8R7'])
+    """
+    for tkey, name in list(columns):
+        if (tkey, name) in other or not re.fullmatch(r"(?:CH32)?[A-Z]\d{3}[A-Z][0-9A-Z][A-Z]", name):
+            continue
+        graded = [k for k in other if k[0] == tkey and re.fullmatch(re.escape(name) + r"\d", k[1])
+                  and k not in columns]
+        if not graded:
+            continue
+        cell = columns.pop((tkey, name))
+        pads = [(k[2], functions.pop(k)) for k in list(functions) if k[:2] == (tkey, name)]
+        for key in graded:
+            columns[key] = {**cell, "variant": key[1], "pins": dict(cell.get("pins", {}))}
+            for pad, found in pads:
+                functions[(*key, pad)] = set(found)
+
+
 def pair_leftovers(zh: dict, en: dict) -> dict[tuple, tuple]:
     """Pair unique full part names across captions, then package leftovers.
 
@@ -590,6 +618,8 @@ def main() -> int:
                         scope_basis[part].append(
                             f"resource-scope:{datasheet}:{lang}(p.{page};unsupported={names})")
         # 列の対応（zh LQFP64M ↔ en LQFP64）は封装ごとの機能にも同じに効く。
+        expand_grades(*editions["zh"][:2], editions["en"][0])
+        expand_grades(*editions["en"][:2], editions["zh"][0])
         remap = pair_leftovers(editions["zh"][0], editions["en"][0])
         en_functions = {
             (*remap.get((key[0], key[1]), (key[0], key[1])), key[2]): value

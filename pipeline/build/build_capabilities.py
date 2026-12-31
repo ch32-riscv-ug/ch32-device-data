@@ -234,6 +234,8 @@ CAPABILITIES: dict[str, str] = {
 NOT_CAPABILITIES: dict[str, str] = {
     "main_applications_and_features": "自由文の位置づけ（`General-purpose, pin optimized`）で、"
                                       "能力の有無でも数でもない",
+    "boot_code_area": "BOOT 区まで足した Code FLASH の量（CH32V007DS0 V1.9 の注）。"
+                       "使うには WCH-LinkUtility の設定が要り、既定の容量は flash_bytes",
 }
 
 # 同じ (型番, 能力, qualifier) が2行になるものの数。**いまは0**——

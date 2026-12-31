@@ -491,6 +491,36 @@ def _outwards(start: int, total: int):
                 yield index
 
 
+def share_blank_columns(rows: list[list], variants: list[str]) -> list[str]:
+    """番号が1つも入らない型番の列を、左の型番と1本の番号列を分け合うものとして束ねる。
+
+    中文版の 2026-12 の改版（CH32H417DS0 V2.0・CH32V007DS0 V1.9）は、同じ番号列に
+    型番を2つ、縦書きで並べて刷る（`QEU6`｜`QFU6`）。見出しだけ列が分かれ、番号の
+    セルは2列に掛かっていて、値は左の列にだけ入る。資料は「無い」を `-` と書くので、
+    全行が空の列は「足が無い」ではない。`LQFP48/QFN48X7` と同じ綴りに束ね、
+    残った列は `-`（読み飛ばす印）にする。型番の見出しに限る——封装名の空の列は
+    罫線の誤検出のことがある（`curated/pin-table-columns.json`）。
+
+    >>> share_blank_columns([["1", "", "-"], ["-", "", "2"]], ["V007E8R6", "V007E8R7", "V007K8U6"])
+    ['V007E8R6/V007E8R7', '-', 'V007K8U6']
+    >>> share_blank_columns([["1", "-"]], ["V007E8R6", "V007E8R7"])
+    ['V007E8R6', 'V007E8R7']
+    >>> share_blank_columns([["1", ""]], ["LQFP48", "QFN48X7"])
+    ['LQFP48', 'QFN48X7']
+    """
+    out = list(variants)
+    owner = None
+    for i, name in enumerate(variants):
+        blank = bool(rows) and not any(i < len(r) and r[i] for r in rows)
+        if blank and owner is not None and PART_NUMBER.match(name) \
+                and PART_NUMBER.match(variants[owner]):
+            out[owner] += f"/{name}"
+            out[i] = "-"
+        else:
+            owner = i
+    return out
+
+
 def find_pin_tables(
     pages, table_label: str, stop_label: str
 ) -> tuple[list[list], list[str], dict[str, int]]:
@@ -591,7 +621,7 @@ def find_pin_tables(
                         for i in signal_cols:
                             if i < len(cells) and i < len(rows[-1]) and cells[i]:
                                 rows[-1][i] = f"{rows[-1][i]}\n{cells[i]}".strip()
-    return rows, variants, layout
+    return rows, share_blank_columns(rows, variants), layout
 
 
 # A subscript sits on its own line, so the letter it hangs off is left alone:
