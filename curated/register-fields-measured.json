@@ -61,10 +61,21 @@
       "register": "RNG_CR",
       "field": "RNGEN",
       "bits": "2:1",
-      "method": "measured",
+      "method": "write-readback",
       "probe": "ch32rv",
       "date": "2026-12-31",
-      "how": "Same count on one CH32V407: bit 2 only 29969, both 578, bit 1 only 29247 (out of 40960). The header ch32v4x7.h says 0x6; CH32V407RM (zh p.512, en p.577) names bit 2 alone.",
+      "how": "On one CH32V407, 0x4, 0x6 and 0x2 written to RNG_CR read back as written. Same count on one CH32V407: bit 2 only 29969, both 578, bit 1 only 29247 (out of 40960). The header ch32v4x7.h says 0x6; CH32V407RM (zh p.512, en p.577) names bit 2 alone.",
+      "record": "ch32rv [core] report 2026-12-31 (one CH32V307VCT6, one CH32V407, one CH32H417QEU6; ArduinoCore-CH32RV cores/arduino/ch32rv_rng.c and CHANGELOG)"
+    },
+    {
+      "family": "CH32H417",
+      "register": "RNG_CR",
+      "field": "RNGEN",
+      "bits": "2:1",
+      "method": "write-readback",
+      "probe": "ch32rv",
+      "date": "2026-12-31",
+      "how": "On one CH32H417QEU6, 0x4, 0x6 and 0x2 written to RNG_CR read back as written. The header and RM V1.9 both say bits 2:1; for the duplicate counts see CH32V307.",
       "record": "ch32rv [core] report 2026-12-31 (one CH32V307VCT6, one CH32V407, one CH32H417QEU6; ArduinoCore-CH32RV cores/arduino/ch32rv_rng.c and CHANGELOG)"
     }
   ]

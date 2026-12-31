@@ -1984,7 +1984,7 @@ bit 2、EVT の `USBFS_UH_R_RES` が bit 0 で、X035C8T6 の実測は RM のと
   数えた。`curated/pin-functions-measured.json` を新設し、pin_functions の5行の basis に `measured:…` を足した。
   英語版が直って conflict が消えたら生成が止まるので、その項目を消す
 - **`RNG_CR` の `RNGEN` は V307 も bit 2:1**。header と RM は揃って bit 2 だけと書くので、資料が一致していて実機だけが違う
-  初めての field。`registers` の V307 は bits 2 → 2:1（confirmed → conflict、conflicts 260→261）。V407 は EVT の 2:1 に実測が付いた
+  初めての field。`registers` の V307 は bits 2 → 2:1（confirmed → conflict、conflicts 260→261）。V407 は EVT の 2:1 に、H417 は揃っている資料に実測が付いた（3台とも 0x4・0x6・0x2 が書いたまま読める）
 - 実測の位置を採る場所を、索引（`build_index`）から証拠（`extract_registers.settle_measured`）へ移した。それまで
   L103 の `FLASH_OBR` `DATA0`/`DATA1` と V205 の `HYS1_H`/`HYS2_H` は、`registers` が実測の位置なのに `conflicts` の
   `kept` が header の位置で、公開面の中で食い違っていた

@@ -244,7 +244,7 @@ register_fields,CH32V407,,,family=CH32V407 type=FLASH register=FLASH_CTLR field=
 register_fields,CH32V407,,,family=CH32V407 type=RCC register=RCC_CFGR0 field=ADCDUTY_SEL,bits,30,rm:CH32V407RM.PDF,30:29,evt(ch32v4x7.h)+!rm:CH32V407RM.PDF(bits=30:29)
 register_fields,CH32V407,,,family=CH32V407 type=RCC register=RCC_CFGR2 field=UTMI1ON,bits,31,rm:CH32V407RM.PDF,30:30,evt(ch32v4x7.h)+!rm:CH32V407RM.PDF(bits=30:30)
 register_fields,CH32V407,,,family=CH32V407 type=RCC register=RCC_CFGR2 field=UTMI2ON,bits,30,rm:CH32V407RM.PDF,31:31,evt(ch32v4x7.h)+!rm:CH32V407RM.PDF(bits=31:31)
-register_fields,CH32V407,,,family=CH32V407 type=RNG register=RNG_CR field=RNGEN,bits,2:1,rm:CH32V407RM.PDF,2,evt(ch32v4x7.h)+measured:ch32rv(bits=2:1)+!rm:CH32V407RM.PDF(bits=2)
+register_fields,CH32V407,,,family=CH32V407 type=RNG register=RNG_CR field=RNGEN,bits,2:1,rm:CH32V407RM.PDF,2,evt(ch32v4x7.h)+write-readback:ch32rv(bits=2:1)+!rm:CH32V407RM.PDF(bits=2)
 register_fields,CH32X035,,,family=CH32X035 type=ADC register=ADC_CTLR3 field=CLK_DIV,bits,3:0,rm:CH32X035RM.PDF,8:0,evt(ch32x035.h)+!rm:CH32X035RM.PDF(bits=8:0)
 register_fields,CH32X035,,,family=CH32X035 type=FLASH register=FLASH_OBR field=USER,bits,6:2,rm:CH32X035RM.PDF,7:7,evt(ch32x035.h)+!rm:CH32X035RM.PDF(bits=7:7)
 register_fields,CH32X035,,,family=CH32X035 type=OPA register=OPA_CTLR2 field=CMP_LOCK,bits,13,rm:CH32X035RM.PDF,31:31,evt(ch32x035.h)+!rm:CH32X035RM.PDF(bits=31:31)
