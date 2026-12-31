@@ -64,10 +64,10 @@ UNCOUNTABLE = frozenset({"ADC"})
 #   superset  共有 pinout の上位集合。CH32V303CBT6 は USART を 3 つしか持たないが
 #             pin 表には UART8_TX まで並ぶ（datasheet が「所有功能」と断っている）
 #   short     その封装／その silicon で pad に出ていない instance。
-#             CMP2（CH32M007・CH32V007）と LPTIM1（CH32H416）で、どちらも
+#             CMP2（CH32M007・CH32V007 の9型番）と LPTIM1（CH32H416）で、どちらも
 #             入力が内部だけの可能性があり、資料からは漏れと言い切れない
 #   empty     比較表が数えているのに instance が1つも出ない。**これは 0 が目標**
-KNOWN = {"superset": 30, "short": 9, "empty": 0}
+KNOWN = {"superset": 30, "short": 10, "empty": 0}
 
 
 

@@ -1,146 +1,234 @@
 {
   "schema_version": "0.2",
-  "source_sha256": "4eab3aaefc47a73c33c98ef5b9d7c5f775105352e57886524933206dc15eafd2",
+  "source_sha256": "d7eb9fef7289878944fe4f2d235b51216029c4d9aa8ece8e894ad8ae9db04a3a",
   "status": "partial",
   "decisions": {
-    "p137-table-003": {
+    "p136-table-003": {
       "status": "approved",
       "canonical_table_number": "9-35"
     },
-    "p142-table-006": {
+    "p141-table-006": {
       "status": "approved",
       "canonical_table_number": "9-36"
     },
-    "p174-table-014": {
+    "p173-table-014": {
       "status": "approved",
       "canonical_table_number": "11-5"
     },
-    "p175-table-002": {
+    "p174-table-002": {
       "status": "approved",
       "canonical_table_number": "11-6"
     },
-    "p230-table-002": {
+    "p229-table-003": {
       "status": "approved",
       "canonical_table_number": "15-2"
     },
-    "p345-table-005": {
+    "p343-table-005": {
       "status": "approved",
       "canonical_table_number": "22-2"
     },
-    "p355-table-001": {
+    "p353-table-001": {
       "status": "approved",
       "canonical_table_number": "22-3"
     },
-    "p356-table-002": {
+    "p355-table-001": {
       "status": "approved",
-      "canonical_table_number": "22-4"
+      "canonical_table_number": "22-4",
+      "note": "the caption line is at the foot of the previous page"
     },
-    "p358-table-001": {
+    "p356-table-001": {
       "status": "approved",
       "canonical_table_number": "22-5"
     },
-    "p358-table-004": {
+    "p357-table-001": {
       "status": "approved",
-      "canonical_table_number": "22-6"
+      "canonical_table_number": "22-6",
+      "note": "the caption line is at the foot of the previous page"
     },
-    "p469-table-004": {
+    "p467-table-004": {
       "status": "approved",
       "canonical_table_number": "27-12"
     },
-    "p470-table-002": {
+    "p468-table-002": {
       "status": "approved",
       "canonical_table_number": "27-13"
     },
-    "p470-table-003": {
+    "p468-table-003": {
       "status": "approved",
       "canonical_table_number": "27-14"
     },
+    "p500-table-003": {
+      "status": "approved",
+      "canonical_table_number": "28-6",
+      "note": "printed as 28-5"
+    },
+    "p501-table-002": {
+      "status": "approved",
+      "canonical_table_number": "28-7",
+      "note": "printed as 28-6"
+    },
+    "p501-table-003": {
+      "status": "approved",
+      "canonical_table_number": "28-8",
+      "note": "printed as 28-7"
+    },
+    "p501-table-004": {
+      "status": "approved",
+      "canonical_table_number": "28-9",
+      "note": "printed as 28-8"
+    },
+    "p502-table-002": {
+      "status": "approved",
+      "canonical_table_number": "28-10",
+      "note": "printed as 28-9"
+    },
+    "p502-table-003": {
+      "status": "approved",
+      "canonical_table_number": "28-11",
+      "note": "printed as 28-10"
+    },
+    "p503-table-002": {
+      "status": "approved",
+      "canonical_table_number": "28-12",
+      "note": "printed as 28-11"
+    },
+    "p541-table-002": {
+      "status": "approved",
+      "canonical_table_number": "31-7",
+      "note": "printed as 31-5"
+    },
+    "p543-table-001": {
+      "status": "approved",
+      "canonical_table_number": "31-8",
+      "note": "printed as 31-6"
+    },
     "p543-table-002": {
       "status": "approved",
-      "canonical_table_number": "31-7"
-    },
-    "p545-table-001": {
-      "status": "approved",
-      "canonical_table_number": "31-8"
-    },
-    "p545-table-002": {
-      "status": "approved",
       "canonical_table_number": "31-9",
-      "note": "the en edition's source-MAC acceptance table carries no caption"
+      "note": "printed as 31-7; the en edition's source-MAC acceptance table carries no caption"
     },
-    "p546-table-001": {
+    "p544-table-001": {
       "status": "approved",
       "canonical_table_number": "31-10",
-      "note": "the en edition's remote wake-up frame filter table carries no caption"
+      "note": "printed as 31-8; the en edition's remote wake-up frame filter table carries no caption"
     },
-    "p550-table-006": {
+    "p548-table-006": {
       "status": "approved",
-      "canonical_table_number": "31-11"
+      "canonical_table_number": "31-11",
+      "note": "printed as 31-9"
     },
-    "p550-table-007": {
+    "p548-table-007": {
       "status": "approved",
-      "canonical_table_number": "31-12"
+      "canonical_table_number": "31-12",
+      "note": "printed as 31-10"
+    },
+    "p549-table-002": {
+      "status": "approved",
+      "canonical_table_number": "31-13",
+      "note": "printed as 31-11"
     },
     "p551-table-002": {
       "status": "approved",
-      "canonical_table_number": "31-13"
+      "canonical_table_number": "31-14",
+      "note": "printed as 31-12"
     },
-    "p553-table-002": {
+    "p551-table-005": {
       "status": "approved",
-      "canonical_table_number": "31-14"
+      "canonical_table_number": "31-15",
+      "note": "printed as 31-13"
     },
-    "p553-table-005": {
+    "p551-table-008": {
       "status": "approved",
-      "canonical_table_number": "31-15"
+      "canonical_table_number": "31-16",
+      "note": "printed as 31-14"
     },
-    "p553-table-008": {
+    "p552-table-002": {
       "status": "approved",
-      "canonical_table_number": "31-16"
+      "canonical_table_number": "31-17",
+      "note": "printed as 31-15"
+    },
+    "p552-table-003": {
+      "status": "approved",
+      "canonical_table_number": "31-18",
+      "note": "printed as 31-16"
+    },
+    "p552-table-004": {
+      "status": "approved",
+      "canonical_table_number": "31-19",
+      "note": "printed as 31-17"
     },
     "p554-table-002": {
       "status": "approved",
-      "canonical_table_number": "31-17"
+      "canonical_table_number": "31-20",
+      "note": "printed as 31-18"
     },
     "p554-table-003": {
       "status": "approved",
-      "canonical_table_number": "31-18"
+      "canonical_table_number": "31-21",
+      "note": "printed as 31-19"
     },
-    "p554-table-004": {
+    "p555-table-003": {
       "status": "approved",
-      "canonical_table_number": "31-19"
+      "canonical_table_number": "31-22",
+      "note": "printed as 31-20"
     },
-    "p556-table-002": {
+    "p555-table-006": {
       "status": "approved",
-      "canonical_table_number": "31-20"
+      "canonical_table_number": "31-23",
+      "note": "printed as 31-21"
     },
-    "p556-table-003": {
+    "p559-table-001": {
       "status": "approved",
-      "canonical_table_number": "31-21"
+      "canonical_table_number": "31-24",
+      "note": "printed as 31-22"
     },
-    "p557-table-003": {
+    "p642-table-001": {
       "status": "approved",
-      "canonical_table_number": "31-22"
+      "canonical_table_number": "35-4",
+      "note": "printed as 35-1"
     },
-    "p557-table-006": {
-      "status": "approved",
-      "canonical_table_number": "31-23"
-    },
-    "p561-table-001": {
-      "status": "approved",
-      "canonical_table_number": "31-24"
-    },
-    "p644-table-001": {
-      "status": "approved",
-      "canonical_table_number": "35-4"
-    },
-    "p667-table-002": {
+    "p665-table-002": {
       "status": "approved",
       "canonical_table_number": "36-7"
     },
-    "p828-table-001": {
+    "p708-table-004": {
+      "status": "approved",
+      "canonical_table_number": "38-2",
+      "note": "printed as 38-1"
+    },
+    "p709-table-002": {
+      "status": "approved",
+      "canonical_table_number": "38-3",
+      "note": "printed as 38-2"
+    },
+    "p710-table-002": {
+      "status": "approved",
+      "canonical_table_number": "38-4",
+      "note": "printed as 38-3"
+    },
+    "p826-table-001": {
       "status": "approved",
       "canonical_table_number": "43-9",
-      "note": "printed as 38-1"
+      "note": "printed as 43-1"
+    },
+    "p863-table-003": {
+      "status": "approved",
+      "note": "zh-only table (CH32H417QFU6, 1984K); the en edition has not been revised yet, and its 46-3 is the FLASH register list"
+    },
+    "p865-table-001": {
+      "status": "approved",
+      "canonical_table_number": "46-3",
+      "note": "printed as 46-4"
+    },
+    "p874-table-001": {
+      "status": "approved",
+      "canonical_table_number": "46-4",
+      "note": "printed as 46-5"
+    },
+    "p874-table-002": {
+      "status": "approved",
+      "canonical_table_number": "46-5",
+      "note": "printed as 46-6"
     }
   }
 }

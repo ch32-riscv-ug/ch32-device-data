@@ -156,6 +156,49 @@ CH32H417QEU6,39,ethernet,MAC+10/100M PHY,,Ethernet,Ethernet,Ethernet,confirmed,p
 CH32H417QEU6,40,fmc_fsmc,1,FMC,FMC FSMC,FMC FSMC,FMC FSMC,confirmed,products:zh+products:en
 CH32H417QEU6,41,fmc_sdram,1,FMC,FMC SDRAM,FMC SDRAM,FMC SDRAM,confirmed,products:zh+products:en
 CH32H417QEU6,42,pioc,1,,PIOC,PIOC,PIOC,confirmed,products:zh+products:en
+CH32H417QFU6,0,sram_core_1_hs_itcm,128KB,SRAM,SRAM Core 1 HS ITCM,SRAM 内核1高速ITCM,,reference,products:zh
+CH32H417QFU6,1,sram_core_1_hs_dtcm,256KB,SRAM,SRAM Core 1 HS DTCM,SRAM 内核1高速DTCM,,reference,products:zh
+CH32H417QFU6,2,sram_shared_code_and_data_area,512KB,SRAM,SRAM Shared code and data area,SRAM 共享代码和数据区,,reference,products:zh
+CH32H417QFU6,3,timer_adtm_16_bit,2,Timer,Timer ADTM (16-bit),定时器 高级（16位）,,reference,products:zh
+CH32H417QFU6,4,timer_gptm_16_bit,4,Timer,Timer GPTM (16-bit),定时器 通用（16位）,,reference,products:zh
+CH32H417QFU6,5,timer_gptm_32_bit,4,Timer,Timer GPTM (32-bit),定时器 通用（32位）,,reference,products:zh
+CH32H417QFU6,6,timer_basic_16_bit,2,Timer,Timer Basic (16-bit),定时器 基本（16位）,,reference,products:zh
+CH32H417QFU6,7,timer_lptim,2,Timer,Timer LPTIM,定时器 LPTIM,,reference,products:zh
+CH32H417QFU6,8,timer_watchdog,WWDG+IWDG,Timer,Timer Watchdog,定时器 看门狗,,reference,products:zh
+CH32H417QFU6,9,timer_systick_32_bit,2,Timer,Timer SysTick 32-bit,定时器 系统时基32位,,reference,products:zh
+CH32H417QFU6,10,rtc,√,,RTC,RTC,,reference,products:zh
+CH32H417QFU6,11,adc_tkey_units,2,ADC/TKey,ADC/TKey Units,ADC/TKey 单元数,,reference,products:zh
+CH32H417QFU6,12,adc_tkey_channels,16+2,ADC/TKey,ADC/TKey Channels,ADC/TKey 通道数,,reference,products:zh
+CH32H417QFU6,13,hsadc_units,1,HSADC,HSADC Units,HSADC 单元数,,reference,products:zh
+CH32H417QFU6,14,hsadc_channels,7,HSADC,HSADC Channels,HSADC 通道数,,reference,products:zh
+CH32H417QFU6,15,dac_unit,2,,DAC (Unit),DAC（单元）,,reference,products:zh
+CH32H417QFU6,16,opa,3,,OPA,OPA,,reference,products:zh
+CH32H417QFU6,17,cmp,1,,CMP,CMP,,reference,products:zh
+CH32H417QFU6,18,dfsdm,1,,DFSDM,DFSDM,,reference,products:zh
+CH32H417QFU6,19,rng,1,,RNG,RNG,,reference,products:zh
+CH32H417QFU6,20,ltdc,1,,LTDC,LTDC,,reference,products:zh
+CH32H417QFU6,21,gpha,1,,GPHA,GPHA,,reference,products:zh
+CH32H417QFU6,22,dvp,1,,DVP,DVP,,reference,products:zh
+CH32H417QFU6,23,usart,8,,USART,USART,,reference,products:zh
+CH32H417QFU6,24,spi_i2s,4/2,,SPI/I2S,SPI/I2S,,reference,products:zh
+CH32H417QFU6,25,qspi,2,,QSPI,QSPI,,reference,products:zh
+CH32H417QFU6,26,i2c,4,,I2C,I2C,,reference,products:zh
+CH32H417QFU6,27,i3c,1,,I3C,I3C,,reference,products:zh
+CH32H417QFU6,28,uhsif,1,,UHSIF,UHSIF,,reference,products:zh
+CH32H417QFU6,29,can,3,,CAN,CAN,,reference,products:zh
+CH32H417QFU6,30,sdio,1,,SDIO,SDIO,,reference,products:zh
+CH32H417QFU6,31,sdmmc,1,,SDMMC,SDMMC,,reference,products:zh
+CH32H417QFU6,32,sai,1,,SAI,SAI,,reference,products:zh
+CH32H417QFU6,33,swpmi,1,,SWPMI,SWPMI,,reference,products:zh
+CH32H417QFU6,34,pdusb_usbfs_otg_fs,1,PDUSB,PDUSB USBFS/OTG_FS,PDUSB USBFS/OTG_FS,,reference,products:zh
+CH32H417QFU6,35,pdusb_usbhs_usb2_0,1,PDUSB,PDUSB USBHS (USB2.0),PDUSB USBHS（USB 2.0）,,reference,products:zh
+CH32H417QFU6,36,pdusb_usbss_usb3_0,1,PDUSB,PDUSB USBSS (USB3.0),PDUSB USBSS（USB 3.0）,,reference,products:zh
+CH32H417QFU6,37,pdusb_usbpd_type_c,1,PDUSB,PDUSB USBPD Type-C,PDUSB USBPD Type-C,,reference,products:zh
+CH32H417QFU6,38,serdes,1,,SerDes,SerDes,,reference,products:zh
+CH32H417QFU6,39,ethernet,MAC+10/100M PHY,,Ethernet,Ethernet,,reference,products:zh
+CH32H417QFU6,40,fmc_fsmc,1,FMC,FMC FSMC,FMC FSMC,,reference,products:zh
+CH32H417QFU6,41,fmc_sdram,1,FMC,FMC SDRAM,FMC SDRAM,,reference,products:zh
+CH32H417QFU6,42,pioc,1,,PIOC,PIOC,,reference,products:zh
 CH32H417WEU6,0,sram_core_1_hs_itcm,128KB,SRAM,SRAM Core 1 HS ITCM,SRAM 内核1高速ITCM,SRAM Core 1 HS ITCM,confirmed,products:zh+products:en
 CH32H417WEU6,1,sram_core_1_hs_dtcm,256KB,SRAM,SRAM Core 1 HS DTCM,SRAM 内核1高速DTCM,SRAM Core 1 HS DTCM,confirmed,products:zh+products:en
 CH32H417WEU6,2,sram_shared_code_and_data_area,512KB,SRAM,SRAM Shared code and data area,SRAM 共享代码和数据区,SRAM Shared code and data area,confirmed,products:zh+products:en
@@ -331,6 +374,7 @@ CH32M007E8R6,10,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32M007E8R6,11,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32M007E8R6,12,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32M007E8R6,13,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32M007E8R6,14,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32M007E8U7,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32M007E8U7,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32M007E8U7,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -345,6 +389,7 @@ CH32M007E8U7,10,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32M007E8U7,11,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32M007E8U7,12,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32M007E8U7,13,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32M007E8U7,14,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32M007G8R6,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32M007G8R6,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32M007G8R6,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -359,6 +404,22 @@ CH32M007G8R6,10,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32M007G8R6,11,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32M007G8R6,12,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32M007G8R6,13,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32M007G8R6,14,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
+CH32M007G8R7,0,adtm,1,,ADTM,高 级 定 时 器,,reference,products:zh
+CH32M007G8R7,1,gptm,1,,GPTM,通 用 定 时 器,,reference,products:zh
+CH32M007G8R7,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,,reference,products:zh
+CH32M007G8R7,3,watchdog,2,,Watchdog,看 门 狗,,reference,products:zh
+CH32M007G8R7,4,three_phase_pre_drive_voltage,48V,,Three-phase pre-drive Voltage,三相预驱 电压,,reference,products:zh
+CH32M007G8R7,5,structure,N+N,,Structure,结构,,reference,products:zh
+CH32M007G8R7,6,adc,7+2,,ADC,ADC,,reference,products:zh
+CH32M007G8R7,7,touch_key_button,7,,Touch-key button,电容 触摸 按键,,reference,products:zh
+CH32M007G8R7,8,opa,1,,OPA,OPA 运放,,reference,products:zh
+CH32M007G8R7,9,opa_polling,3,,OPA Polling,OPA 轮询,,reference,products:zh
+CH32M007G8R7,10,cmp,2,,CMP,CMP,,reference,products:zh
+CH32M007G8R7,11,serial_port,2,,Serial port,串 口,,reference,products:zh
+CH32M007G8R7,12,i2c,1,,I2C,I2C,,reference,products:zh
+CH32M007G8R7,13,spi,1,,SPI,SPI,,reference,products:zh
+CH32M007G8R7,14,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32M007K8U7,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32M007K8U7,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32M007K8U7,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -373,6 +434,7 @@ CH32M007K8U7,10,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32M007K8U7,11,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32M007K8U7,12,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32M007K8U7,13,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32M007K8U7,14,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32M030C8T7,0,half_bridge_gate_driver,4,,Half-bridge gate driver,半桥栅极驱动器,Half-bridge gate driver,confirmed,products:zh+products:en
 CH32M030C8T7,1,pre_drive_i_o_mv_i_0,8,,Pre-drive I/O (MV I/0),预驱动I/O（MV I/0）,Pre-drive I/O (MV I/0),confirmed,products:zh+products:en
 CH32M030C8T7,2,timer_advanced_control_tim1_16_bit,1,Timer,Timer Advanced-control TIM1 (16-bit),定时器 高级TIM1（16位）,Timer Advanced-control TIM1 (16-bit),confirmed,products:zh+products:en
@@ -728,6 +790,7 @@ CH32V007E8R6,8,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32V007E8R6,9,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32V007E8R6,10,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32V007E8R6,11,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32V007E8R6,12,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32V007E8R7,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32V007E8R7,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32V007E8R7,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -740,6 +803,7 @@ CH32V007E8R7,8,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32V007E8R7,9,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32V007E8R7,10,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32V007E8R7,11,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32V007E8R7,12,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32V007K8U6,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32V007K8U6,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32V007K8U6,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -752,6 +816,7 @@ CH32V007K8U6,8,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32V007K8U6,9,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32V007K8U6,10,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32V007K8U6,11,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32V007K8U6,12,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32V007K8U7,0,adtm,1,,ADTM,高 级 定 时 器,ADTM,confirmed,products:zh+products:en
 CH32V007K8U7,1,gptm,1,,GPTM,通 用 定 时 器,GPTM,confirmed,products:zh+products:en
 CH32V007K8U7,2,streamlined_timer,1,,Streamlined timer,精 简 定 时 器,Streamlined timer,confirmed,products:zh+products:en
@@ -764,6 +829,7 @@ CH32V007K8U7,8,cmp,2,,CMP,CMP,CMP,confirmed,products:zh+products:en
 CH32V007K8U7,9,serial_port,2,,Serial port,串 口,Serial port,confirmed,products:zh+products:en
 CH32V007K8U7,10,i2c,1,,I2C,I2C,I2C,confirmed,products:zh+products:en
 CH32V007K8U7,11,spi,1,,SPI,SPI,SPI,confirmed,products:zh+products:en
+CH32V007K8U7,12,boot_code_area,65K,,BOOT+Code area,BOOT+Code area,,reference,products:zh
 CH32V103C6T6,0,timer_general_purpose,2,Timer,Timer General-purpose,定时器 通用,Timer General-purpose,confirmed,products:zh+products:en
 CH32V103C6T6,1,timer_advanced,1,Timer,Timer Advanced,定时器 高级,Timer Advanced,confirmed,products:zh+products:en
 CH32V103C6T6,2,timer_watchdog_wdt,2,Timer,Timer Watchdog (WDT),定时器 看门狗,Timer Watchdog (WDT),confirmed,products:zh+products:en

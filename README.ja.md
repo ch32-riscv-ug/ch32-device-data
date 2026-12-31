@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-WCHのCH32シリーズ（12 family・27 series・106型番）について、一次資料（datasheet 中英両版・
+WCHのCH32シリーズ（12 family・27 series・108型番）について、一次資料（datasheet 中英両版・
 reference manual・EVT）から**機械抽出したCSV**と、そこから各familyリポジトリのREADMEを
 生成するtoolを置く独立データリポジトリです。表は3つに分かれます（[docs/data-layout.ja.md](docs/data-layout.ja.md)）:
 
@@ -47,7 +47,7 @@ reference manual・EVT）から**機械抽出したCSV**と、そこから各fam
   と同じだと思うと`millis()`が動かない
 - `pipeline/build/build_pin_alternate.py`: **AFIO remapを持たない3 family**（V205・X315・H417）の
   AF番号の書き込み先を`index/pin_alternate.csv`にする。`pin_functions`の`af-N`が
-  4,499行あるのにNをどこに書くか誰も言っていなかった。4bitずつという規則は
+  5,452行あるのにNをどこに書くか誰も言っていなかった。4bitずつという規則は
   EVTの`GPIO_PinAFConfig()`の式を読んで確かめる
 - `pipeline/build/build_interrupts.py`: 割り込みベクタ表を`index/interrupts.csv`にする。
   **出所はreference manualではなくEVTのdevice header**で、`IRQn_Type`列挙が
@@ -70,7 +70,7 @@ reference manual・EVT）から**機械抽出したCSV**と、そこから各fam
   配布物の版番号（`wchlink.wcfg`）と実機が申告する`major.minor`の対応は
   `wcfg = major*10 + minor`で、`tools/read_link_version.py`が実機から読んだ値と
   突き合わせる（[docs/link-firmware-survey.ja.md](docs/link-firmware-survey.ja.md)）
-- `pipeline/build/build_capabilities.py`: 比較表の属性（154種類の綴り・1,778行）を
+- `pipeline/build/build_capabilities.py`: 比較表の属性（155種類の綴り・1,844行）を
   「型番 × 能力」の縦持ち索引`index/capabilities.csv`にする。`index/parts.csv`は
   横長なので13種類しか列に持てない。属性→能力の対応は**総当たりの辞書**で、
   辞書に無い属性が現れたら生成が落ちる（`adc`はチャネル数、`adc_unit`はユニット数、

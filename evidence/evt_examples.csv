@@ -109,7 +109,11 @@ CH32H417,FMC,SRAM,,reference,evt:tree,
 CH32H417,GPHA,GPHA_M2M_WithLCD,"The GPHA routine expands the color lookup table image, blends it with a solid color background, and finally displays it on the LCD",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
 CH32H417,GPHA,GPHA_R2M,Comparison between GPHA solid color filling and software filling,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
 CH32H417,GPIO,GPIO_Toggle,GPIO routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
-CH32H417,GUI,LTDC_LVGL,use LTDC driver to display some animations on the LCD,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
+CH32H417,GUI,3D_Cube_Rotation,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
+CH32H417,GUI,3D_Cube_Rotation/DEMO1,touch controlled 3D cube demo routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
+CH32H417,GUI,3D_Cube_Rotation/DEMO2,Robot 3D rotation demo routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
+CH32H417,GUI,LVGL,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
+CH32H417,GUI,LVGL/LTDC_LVGL,use LTDC driver to display some animations on the LCD,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
 CH32H417,GUI,WCH-GUI-FLASH,WCH-GUI-FLASH routine(Low CPU usage),confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
 CH32H417,GUI,WCH-GUI-FLASH/GUI_ExternalFlash,WCH-GUI-FLASH use external flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
 CH32H417,GUI,WCH-GUI-FLASH/GUI_Onflash,WCH-GUI-FLASH use internal flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32H417_List_EN.txt
@@ -1379,12 +1383,16 @@ CH32V407,ADC,DualADC_SlowInterleaved,dual ADC slow interleaved sampling routine,
 CH32V407,ADC,ExtLines_Trigger,external lines trigger ADC conversion routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,ADC,Internal_Temperature,internal temperature sensor routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,ADC,TIM_Trigger,TIM trigger ADC conversion routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,APPLICATION,AI,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,APPLICATION,AI/AI_PersonPresence,Real-time personnel presence detection routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,APPLICATION,AI/AI_SixAxisMotion,IMU aerial motion recognition,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,AIoCHub,AIoCHub cloud platform application,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,EEPROM_Emulation,The routine demonstrates flash simulation of EEPROM,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,FATFS,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,FATFS/FATFS_SDIO_SD,This example demonstrates reading and writing all sectors of the SD card through the SDIO interface with FATFS,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,FATFS/FATFS_SPI_FLASH,This example demonstrates SPI operation Winbond W25Qxx SPIFLASH with FATFS,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,JPEG_decode_LTDC,LTDC static display decoded JPEG,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,APPLICATION,MCP_Server,Implement an MCP server running within a local area network on the bare-metal WCHNET network stack,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,RunInPSRAM,Coremark demo run in PSRAM,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,APPLICATION,SoftUART,I/O port simulation serial port routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,ARGB,Gradient,ARGB routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
@@ -1397,7 +1405,7 @@ CH32V407,CPU,AccuracyDelayInTick,Accuracy Delay routine,confirmed,evt:tree+evt:l
 CH32V407,CPU,CoreMark,CoreMark routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,CPU,OS,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,CPU,OS/FreeRTOS,FreeRTOS migration routines,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,CPU,OS/HarmonyOS,HarmonyOS migration routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,CPU,OS/HarmonyOS,HarmonyOS migration routine,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,CPU,OS/TencentOS,TencentOS migration routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,CPU,OS/rt-thread,RT-Thread migration routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,CPU,PMP,Physical memory protection routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
@@ -1440,7 +1448,12 @@ CH32V407,FSMC,NANDFLASH,FSMC routine to operate NANDFLASH,confirmed,evt:tree+evt
 CH32V407,FSMC,NORFLASH,FSMC routine to operate NORFLASH,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,FSMC,SRAM,FSMC routine to operate NOR_ SRAM,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,GPIO,GPIO_Toggle,GPIO routines,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,GUI,LTDC_LVGL,use LTDC driver to display some animations on the LCD,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,3D_Cube_Rotation,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,3D_Cube_Rotation/DEMO1,touch controlled 3D cube demo routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,3D_Cube_Rotation/DEMO2,Robot 3D rotation demo routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,LVGL,,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,LVGL/FSMC_LCD_LVGL,LVGL FSMC parallel port screen driver routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,GUI,LVGL/LTDC_LVGL,use LTDC driver to display some animations on the LCD,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,GUI,WCH-GUI-FLASH,WCH-GUI-FLASH routine(Low CPU usage),confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,GUI,WCH-GUI-FLASH/GUI_ExternalFlash,WCH-GUI-FLASH use external flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,GUI,WCH-GUI-FLASH/GUI_Onflash,WCH-GUI-FLASH use internal flash routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
@@ -1451,7 +1464,7 @@ CH32V407,I2C,I2C_10bit_Mode,"10 bit address mode, master/slave mode transceiver 
 CH32V407,I2C,I2C_7bit_Interrupt_Mode,Use interrupt to receive and send routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,I2C,I2C_7bit_Mode,"7-bit address mode, master/slave mode, transceiver routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,I2C,I2C_DMA,"I2C DMA, master/slave mode transceiver routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,I2C,I2C_EEPROM,I2C interface routine to operate EEPROM peripheral,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,I2C,I2C_EEPROM,I2C interface routine to operate EEPROM peripheral by i2c_bus middleware,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,I2C,I2C_PEC,"PEC error check, master/slave mode transceiver routine",confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,I2S,HostRx_SlaveTx,I2S master receiver slave transmitter routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,I2S,I2S_DMA,I2S master transmitter slave receiver DMA routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
@@ -1529,20 +1542,27 @@ CH32V407,USB,USBHS/DEVICE/MSC_CD-ROM,"Simulate CDROM, need external SPI-Flash",r
 CH32V407,USB,USBHS/DEVICE/MSC_U-Disk,"Smulates a simple USB flash drive, optionally using on-chip Flash or external SPI-Flash",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE/SimulateCDC,Simulate a CDC serial port and use serial port 2 to send and receive.,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE/SimulateCDC-HID,"Simulate a CDC serial port, use serial port 2 to send and receive, HID interrupt endpoints to send and receive data to reverse and upload.",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USBHS/DEVICE/UAC_Headset,"Simulate a UAC headset device, with ADC acquisition and DAC output",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE/USB_ECM-NetWorkAdaptor,USB ECM routines,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE/USB_NCM-NetWorkAdaptor,USB NCM routines,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE/USB_RNDIS-NetWorkAdaptor,USB RNDIS routines,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE_Host,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/DEVICE_Host/Device_Host_DataTrans,"USB HS keyboard passthrough and macro demo supporting dual USB Host/Device switching, sleep-wakeup, and key expansion functions",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,USB,USBHS/Dual_device,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,USB,USBHS/Dual_device/cdc_transfer,Dual USB port CDC transmission,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
-CH32V407,USB,USBHS/Dual_device/rndis_transfer,Dual USB port RNDIS transmission,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USBHS/Dual_Host,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USBHS/Dual_Host/Dual_Host_KM_Udisk,"Dual USB HS hosts operate the keyboard/mouse and U-disk simultaneously, and save the received HID data to the U-disk",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST/HOST_IAP,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST/HOST_IAP/HOST_IAP,"A host U-disk IAP routine organized based on the U-disk read file routine, reads a file named APP.bin from the U-disk, writes it to internal flash, and automatically jumps after verification.",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST/HOST_KM,"Host operation keyboard and mouse, retrieve the endpoint data uploaded by the keyboard and mouse, and print it. Supports level 1 hub under USBFS port",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST/Host_Udisk,USB host operation USB drive routine,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USB,USBHS/HOST/MTP_FileSystem,"List the process from a USB host to a device that supports MTP and PTP protocols, and read its files",reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/Dual_Device,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/Dual_Device/Dual_Device_CDC_Bridge,Dual USB port CDC transparent transmission,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/Dual_Device/Dual_Device_RNDIS_Bridge,Dual USB ports with RNDIS transparent transmission,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/Dual_Host,,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/Dual_Host/Dual_Host_KM_Udisk,Dual-host U-disk routine,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
+CH32V407,USB,USB_Stack/USB_Driver,USB driver,reference,evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32V407,USBHS,Device/CH372Device,,reference,evt:tree,
 CH32V407,USBHS,Device/CompatibilityHID,,reference,evt:tree,
 CH32V407,USBHS,Device/CompositeKM,,reference,evt:tree,
@@ -1550,17 +1570,20 @@ CH32V407,USBHS,Device/MSC_CD-ROM,,reference,evt:tree,
 CH32V407,USBHS,Device/MSC_U-Disk,,reference,evt:tree,
 CH32V407,USBHS,Device/SimulateCDC,,reference,evt:tree,
 CH32V407,USBHS,Device/SimulateCDC-HID,,reference,evt:tree,
+CH32V407,USBHS,Device/UAC_Headset,,reference,evt:tree,
 CH32V407,USBHS,Device/USB_ECM_NetWorkAdaptor,,reference,evt:tree,
 CH32V407,USBHS,Device/USB_NCM_NetWorkAdaptor,,reference,evt:tree,
 CH32V407,USBHS,Device/USB_RNDIS_NetWorkAdaptor,,reference,evt:tree,
 CH32V407,USBHS,Device_Host/Device_Host_DataTrans,,reference,evt:tree,
-CH32V407,USBHS,Dual_device/cdc_transfer,,reference,evt:tree,
-CH32V407,USBHS,Dual_device/rndis_transfer,,reference,evt:tree,
+CH32V407,USBHS,Dual_Host/Dual_Host_KM_Udisk,,reference,evt:tree,
 CH32V407,USBHS,Host/HOST_IAP/APP,,reference,evt:tree,
 CH32V407,USBHS,Host/HOST_IAP/HOST_IAP,,reference,evt:tree,
 CH32V407,USBHS,Host/HOST_KM,,reference,evt:tree,
 CH32V407,USBHS,Host/HOST_Udisk,,reference,evt:tree,
 CH32V407,USBHS,Host/MTP_FileSystem,,reference,evt:tree,
+CH32V407,USB_Stack,Dual_Device/Dual_Device_CDC_Bridge,,reference,evt:tree,
+CH32V407,USB_Stack,Dual_Device/Dual_Device_RNDIS_Bridge,,reference,evt:tree,
+CH32V407,USB_Stack,Dual_Host/Dual_Host_KM_Udisk,,reference,evt:tree,
 CH32V407,WWDG,WWDG,Window Watchdog Routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32V4x7_List_EN.txt
 CH32X035,ADC,ADC_DMA,ADC DMA sampling routines,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32X035_List_EN.txt
 CH32X035,ADC,AnalogWatchdog,analog watchdog routine,confirmed,evt:tree+evt:list-en+evt:list-zh,CH32X035_List_EN.txt

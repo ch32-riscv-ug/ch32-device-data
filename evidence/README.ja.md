@@ -313,8 +313,8 @@ headerの定義をそのまま写すのではなく、構造（block→型→reg
 |---|---|---|
 | `register_blocks` | family × block（`USART1`）679行 | 型（`USART`）・base address・layout key。`#define USART1 ((USART_TypeDef *) USART1_BASE)`から。**RM zh版の絶対アドレス表と1つ以上のregisterの番地が一致したblockはconfirmed（562）**。型の構造体がdevice headerに無いblockが1つ（H417の`UHSIF`）あり、layoutは空 |
 | `registers` | family × 型 × register 5,353行 | 構造体内のoffset・幅（8/16/32/64）・配列数。入れ子の構造体（CANの`sTxMailBox[0].TXMIR`）は親からのoffsetで平坦化。unionで重なるregister（H417 TIMの`CNT`と`CNT_32`）は同じoffsetの2行。`rm_address_check`はRMの絶対アドレス表との照合（`ok:N`=一致したinstance数、`mismatch:N`）、`rm_reset`はその表の復位値（`0x0000xx83`のように`x`を含むことがある） |
-| `register_fields` | family × register × bit define 33,320行（field 24,602・value 8,718） | bit位置（`hi:lo`）・mask・種類（`field`か、fieldの中の`value`か）・EVTの1行説明・RMのaccess/reset。**`define`はEVTの綴りそのまま**（`RCC_APB2PCENR_USART1EN`）、`field`は型・registerの接頭辞を落とした読みやすい名前。field 24,602 のうち 7,610 がRMとbit位置一致、71 がconflict |
-**`rm_access` とその確度**（2026-10-01 に追加）。`rm_access` は RM 中文版の「访问」欄を印刷どおりに写したもの。どの RM も冒頭で語を定義する: `RO` 読み出し専用（ハードが変える）、`RZ` 読むと 0 に戻る、`WO` 書き込み専用、`WA` Safe モードで書ける、`WZ` 書くと自動で 0、`RW`、`RWA` Safe モードで読み書き、`RW1` 1 の書き込みが有効、`RW0` 0 の書き込みが有効、`RW1Z` 1 を書くと消える。**定義に無い語を刷っている field が16ある**（`W1` 7・`W0` 4・`RWO` 4・`R0` 1。多くは `0` と `O` の取り違えで、L103 `FWAKE_FLAG` は `RWO` と刷りながら説明は「写0清零」）。印刷どおりに残し、`check_tables.KNOWN_ACCESS_MISPRINTS` が名前で固定する。`rm_access_confidence`/`rm_access_basis` は英語版 RM と照合した結果: `confirmed` 両版一致（6,944）、`conflict` 食い違い（20。`rm_access_basis` に `!<RM>:en(=X)`、`index/conflicts.csv` に `field=rm_access` で並ぶ）、`reference` 英語版の field が読めない（721）。行の `confidence`/`basis` は従来どおり bit 位置の確度。英語版の欄には説明の文字が落ちることがある（`RW t`・`1 0 RW0 o a`）ので、定義の語か既知の誤植がちょうど1つあるときだけ数える。
+| `register_fields` | family × register × bit define 33,320行（field 24,602・value 8,718） | bit位置（`hi:lo`）・mask・種類（`field`か、fieldの中の`value`か）・EVTの1行説明・RMのaccess/reset。**`define`はEVTの綴りそのまま**（`RCC_APB2PCENR_USART1EN`）、`field`は型・registerの接頭辞を落とした読みやすい名前。field 24,602 のうち 7,612 がRMとbit位置一致、69 がconflict |
+**`rm_access` とその確度**（2026-10-01 に追加）。`rm_access` は RM 中文版の「访问」欄を印刷どおりに写したもの。どの RM も冒頭で語を定義する: `RO` 読み出し専用（ハードが変える）、`RZ` 読むと 0 に戻る、`WO` 書き込み専用、`WA` Safe モードで書ける、`WZ` 書くと自動で 0、`RW`、`RWA` Safe モードで読み書き、`RW1` 1 の書き込みが有効、`RW0` 0 の書き込みが有効、`RW1Z` 1 を書くと消える。**定義に無い語を刷っている field が16ある**（`W1` 7・`W0` 4・`RWO` 4・`R0` 1。多くは `0` と `O` の取り違えで、L103 `FWAKE_FLAG` は `RWO` と刷りながら説明は「写0清零」）。印刷どおりに残し、`check_tables.KNOWN_ACCESS_MISPRINTS` が名前で固定する。`rm_access_confidence`/`rm_access_basis` は英語版 RM と照合した結果: `confirmed` 両版一致（6,940）、`conflict` 食い違い（24。`rm_access_basis` に `!<RM>:en(=X)`、`index/conflicts.csv` に `field=rm_access` で並ぶ）、`reference` 英語版の field が読めない（721）。行の `confidence`/`basis` は従来どおり bit 位置の確度。英語版の欄には説明の文字が落ちることがある（`RW t`・`1 0 RW0 o a`）ので、定義の語か既知の誤植がちょうど1つあるときだけ数える。
 
 導出の **layout key**（family × 型 → 構造体の形のハッシュ。同じkeyのfamilyは同じレジスタ定義を共有できる）は索引の[`index/register_layouts.csv`](../index/README.ja.md)にあります。register×fieldを結合して絶対番地を付けた引き口も索引（`index/registers.csv`・`index/register_map.csv`）です。
 
@@ -677,7 +677,7 @@ R-28——chip IDによるtarget自動判定）。一次資料はEVTの`DBGMCU_G
 資料による登録は`reference`。`curated/device-ids-measured.json`のmemoryと
 AttachChip実測に一致した行のみ`confirmed`、`id_source=memory`にする。
 ID確認はflash書き込み検証を意味しない——consumer が erase・program・readback をその型番で通した記録（`curated/flash-measured.json`の`programmed`）がある行だけ`note`を「flash programming verified」にし、`basis`に`flash:<誰>(...)`を足す（2026-10-22: ch32rv、CH32M030G8R7・CH32V407WEU6、OEP probe の1線SWIO。2026-12-09: ArduinoCore-CH32RV、12型番をスケッチから消して書き、プローブで読み直した）。IDを測っていない行にも付く。同じ記録は`flash_program_method`の該当familyの行の`basis`にも`measured:<誰>(...)`として入る。`dont_care_bits`は`[7:4]`。
-106型番のうち100型番を収載。未登録はCH32M007K8U7・CH32V103C6T6・CH32V103C8U6・CH32V203C6U6・CH32V203F6P6・CH32X035D8U6の6型番（EVTにIDが無いか、複数IDで曖昧）。
+108型番のうち102型番を収載。未登録はCH32M007K8U7・CH32V103C6T6・CH32V103C8U6・CH32V203C6U6・CH32V203F6P6・CH32X035D8U6の6型番（EVTにIDが無いか、複数IDで曖昧）。
 **1型番1行を保つ**——consumer の ch32rv は型番をキーに読む（2行目が黙って上書きされ、
 もう片方の ID のチップを誤って拒否する）。1型番に複数 ID を載せる形にするときは、先に ch32rv へ知らせる（2026-10-14 合意）。兄弟の封装から ID を推測しない。
 
@@ -712,7 +712,7 @@ CH32H417は`SysTick`が2本ある（双核なのでコアごと）。bit定義�
 
 ### `pin_alternate.csv`
 
-**AF番号をどこに書くか。** `pin_functions.csv`の`route = af-N`（4,499行）のNの
+**AF番号をどこに書くか。** `pin_functions.csv`の`route = af-N`（5,452行）のNの
 書き込み先で、1行1（family, pad）。`pipeline/build/build_pin_alternate.py`。
 
 CH32V205・CH32X315・CH32H417の3 familyは**AFIO remapを持たない世代**で、

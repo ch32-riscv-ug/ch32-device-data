@@ -178,7 +178,7 @@ EXTI,,CH32X035,CH32X035,datasheet,External Interrupt/Event Controller (EXTI),外
 EXTI,,CH32X305,CH32X315,datasheet,External Interrupt/Event Controller (EXTI),外部中断/事件控制器（EXTI）,1.4.8,confirmed,features:CH32X315DS0.PDF
 EXTI,,CH32X315,CH32X315,datasheet,External Interrupt/Event Controller (EXTI),外部中断/事件控制器（EXTI）,1.4.8,confirmed,features:CH32X315DS0.PDF
 FMC,,CH32H417,CH32H417,part,Flexible Memory Controller (FMC),可变存储控制器（FMC）,1.4.42,confirmed,features:CH32H417DS0.PDF
-FSMC,,CH32H417,CH32H417,part,,,,confirmed,attributes(fmc_fsmc)
+FSMC,,CH32H417,CH32H417,part,,,,reference,attributes(fmc_fsmc)
 FSMC,,CH32V205,CH32V205,part,Flexible Static Memory Controller (FSMC),可配置的静态存储器控制器（FSMC）,1.4.24,confirmed,features:CH32V205DS0.PDF
 FSMC,,CH32V303,CH32V307,part,Flexible Static Memory Controller,可配置的静态存储器控制器（FSMC）,2.5.25,confirmed,features:CH32V20x_30xDS0.PDF
 FSMC,,CH32V307,CH32V307,part,Flexible Static Memory Controller,可配置的静态存储器控制器（FSMC）,2.5.25,confirmed,features:CH32V20x_30xDS0.PDF
@@ -323,7 +323,7 @@ LOW-POWER,,CH32X305,CH32X315,datasheet,Low-power Mode,低功耗模式,1.4.6,conf
 LOW-POWER,,CH32X315,CH32X315,datasheet,Low-power Mode,低功耗模式,1.4.6,confirmed,features:CH32X315DS0.PDF
 LPTIM,,CH32H415,CH32H417,part,,,,confirmed,attributes(timer_lptim)
 LPTIM,,CH32H416,CH32H417,part,,,,confirmed,attributes(timer_lptim)
-LPTIM,,CH32H417,CH32H417,part,,,,confirmed,attributes(timer_lptim)
+LPTIM,,CH32H417,CH32H417,part,,,,reference,attributes(timer_lptim)
 LPTIM,,CH32L103,CH32L103,part,Low-power Timer (LPTIM),低功耗定时器（LPTIM）,1.4.15,confirmed,features:CH32L103DS0.PDF
 LPTIM,,CH32M103,CH32L103,part,Low-power Timer (LPTIM),低功耗定时器（LPTIM）,1.4.15,confirmed,features:CH32L103DS0.PDF
 LTDC,,CH32H415,CH32H417,part,LCD-TFT Display Controller (LTDC),LCD-TFT显示控制器（LTDC）,1.4.40,confirmed,features:CH32H417DS0.PDF

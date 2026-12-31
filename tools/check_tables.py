@@ -108,7 +108,8 @@ def build_index_grid(basis: str) -> str | None:
 # 内訳は kind の組で持つ。gpio どうしなら内部短絡、power どうしなら同じ節点。
 KNOWN_SHARED_LEADS = {
     # 66: CH32V006F8U6（2026-12-08、ユーザーの判断の例外）が兄弟 F8U7 の lead 1 の組を持つ。
-    ("gpio", "gpio"): 66,
+    # 67: CH32M007G8R7（2026-12-31、CH32V007DS0 V1.9）が兄弟 G8R6 と同じ PC2・PD1 の組を持つ。
+    ("gpio", "gpio"): 67,
     ("gpio", "other"): 15,
     ("power", "power"): 12,
     ("gpio", "gpio", "gpio"): 2,
@@ -1318,12 +1319,8 @@ ACCESS_VOCABULARY = {"RO", "RZ", "WO", "WA", "WZ", "RW", "RWA", "RW1", "RW0", "R
 # 両版とも同じ誤植なのが 12 件、zh だけが誤り en は定義どおりなのが 4 件
 # （H417 `VIO18_SR`/`RMVF`、V205 `FWAKE_FLAG` は `rm_access_confidence=conflict`）。
 KNOWN_ACCESS_MISPRINTS = {
-    ("CH32H417", "PWR_CSR", "VIO18_SR"): "R0",
-    ("CH32H417", "RCC_RSTSCKR", "RMVF"): "W0",
-    # 2026-11-17 に RM の `R32_` 付きの register 名を照合できるようにして見えた（zh p.362・p.834）。
-    ("CH32H417", "I3C_CFGR", "CFLUSH"): "W0",
-    ("CH32H417", "I3C_CFGR", "TSFSET"): "W0",
-    **{("CH32H417", "LTDC_CDSR", f): "R0" for f in ("VDES", "HDES", "HSYNCS")},
+    # CH32H417 の7件（PWR_CSR.VIO18_SR・RCC_RSTSCKR.RMVF・I3C_CFGR の2つ・LTDC_CDSR の3つ）は
+    # 中文版 RM V1.9 で RO・WO に直った（2026-12-31）。英語版 V1.8 の綴りは rm_access_basis にある。
     ("CH32L103", "FLASH_STATR", "FWAKE_FLAG"): "RWO",  # 説明は「写0清零」＝RW0
     **{("CH32L103", "LPTIM_ICR", f): "W1"
        for f in ("CMPMCF", "ARRMCF", "EXTTRIGCF", "CMPOKCF", "ARROKCF", "UPCF", "DOWNCF")},

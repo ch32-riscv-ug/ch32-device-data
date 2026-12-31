@@ -1,22 +1,22 @@
 series,symbol,parameter,condition,min,max,unit,confidence,basis,datasheet
-CH32H415;CH32H416;CH32H417,I_IO,Sink current on arbitrary I/O and control pins,,,25,mA,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,I_IO,Source current on arbitrary I/O and control pins,,,-25,mA,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,I_VDD33,Total current of all V_DD33/V_DD33A main supply pins,,,400,mA,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,I_VIO,Total current of all V_DDIO/V_IO18 supply pins,,,200,mA,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,I_VSS,Total current of all V_SS common ground pins,,,600,mA,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,T_A,Ambient temperature during operation,,-40,85,℃,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,T_S,Ambient temperature during storage,,-40,125,℃,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_DD12A,USB 3.0 module power supply voltage,,-0.3,1.5,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_DD33,External mains supply voltage (including V_DD33A and V_DD33),,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_DDIO,Power supply voltage of some conventional I/O pins,,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_DDK,Power supply decoupling terminal of core circuit,,-0.3,1.5,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IN,Input voltage on FT (tolerant 5V) pin.,,-0.3,5.5,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IN,Input voltage on USB2.0 and Ethernet PHY pins,,-0.3,VDD33+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IN,Input voltage on USB3.0 pin,,-0.3,VDD12A+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IN,Input voltage on other pins (supplied by V_DDIO),,-0.3,VDDIO+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IN,Input voltage on some high-speed I/O pins (powered by V_IO18),,-0.3,VIO18+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_IO18,Power supply voltage of some high-speed I/O pins,,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
-CH32H415;CH32H416;CH32H417,V_REFP,"Positive reference voltage of ADC, HSADC and DAC modules",,-0.3,VDD33A+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.81)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,I_IO,Sink current on arbitrary I/O and control pins,,,25,mA,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,I_IO,Source current on arbitrary I/O and control pins,,,-25,mA,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,I_VDD33,Total current of all V_DD33/V_DD33A main supply pins,,,400,mA,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,I_VIO,Total current of all V_DDIO/V_IO18 supply pins,,,200,mA,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,I_VSS,Total current of all V_SS common ground pins,,,600,mA,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,T_A,Ambient temperature during operation,,-40,85,℃,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,T_S,Ambient temperature during storage,,-40,125,℃,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_DD12A,USB 3.0 module power supply voltage,,-0.3,1.5,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_DD33,External mains supply voltage (including V_DD33A and V_DD33),,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_DDIO,Power supply voltage of some conventional I/O pins,,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_DDK,Power supply decoupling terminal of core circuit,,-0.3,1.5,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IN,Input voltage on FT (tolerant 5V) pin.,,-0.3,5.5,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IN,Input voltage on USB2.0 and Ethernet PHY pins,,-0.3,VDD33+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IN,Input voltage on USB3.0 pin,,-0.3,VDD12A+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IN,Input voltage on other pins (supplied by V_DDIO),,-0.3,VDDIO+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IN,Input voltage on some high-speed I/O pins (powered by V_IO18),,-0.3,VIO18+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_IO18,Power supply voltage of some high-speed I/O pins,,-0.3,4.0,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
+CH32H415;CH32H416;CH32H417,V_REFP,"Positive reference voltage of ADC, HSADC and DAC modules",,-0.3,VDD33A+0.3,V,confirmed,CH32H417DS0.PDF:zh(p.90)+CH32H417DS0.PDF:en(p.93),CH32H417DS0.PDF
 CH32L103;CH32M103,I_AVVHV,V_HV pin continuous input current,,,50,mA,confirmed,CH32L103DS0.PDF:zh(p.31)+CH32L103DS0.PDF:en(p.38),CH32L103DS0.PDF
 CH32L103;CH32M103,I_INJ(PIN),Injection current on other pins,,,+/-5,mA,confirmed,CH32L103DS0.PDF:zh(p.32)+CH32L103DS0.PDF:en(p.38),CH32L103DS0.PDF
 CH32L103;CH32M103,I_INJ(PIN),NRST pin injection current,,,+/-5,mA,confirmed,CH32L103DS0.PDF:zh(p.32)+CH32L103DS0.PDF:en(p.38),CH32L103DS0.PDF
@@ -49,9 +49,9 @@ CH32M007;CH32V007,I_VSS,Total current of all V_SS common ground pins,,,200,mA,co
 CH32M007;CH32V007,T_A,Ambient temperature during operation,Chips with a model number ending in 6,-40,85,℃,confirmed,CH32V007DS0.PDF:zh(p.28)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
 CH32M007;CH32V007,T_A,Ambient temperature during operation,Chips with a model number ending in 7,-40,105,℃,confirmed,CH32V007DS0.PDF:zh(p.28)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
 CH32M007;CH32V007,T_S,Ambient temperature during storage,,-40,125,℃,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
-CH32M007;CH32V007,V_B,High-side bootstrap supply voltage,CH32M007K8U7 CH32M007G8R6,-0.4,63,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
-CH32M007;CH32V007,V_BPEAK,High-side bootstrap 1% duty cycle pulse voltage,,-0.4,67,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
-CH32M007;CH32V007,V_B_S,Voltage difference between high-side bootstrap power supply and floating ground,,-0.4,17,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
+CH32M007;CH32V007,V_B,High-side bootstrap supply voltage,CH32M007K8U7 CH32M007G8R6,-0.4,63,V,conflict,CH32V007DS0.PDF:en(p.39)+!CH32V007DS0.PDF:zh(max=66),CH32V007DS0.PDF
+CH32M007;CH32V007,V_BPEAK,High-side bootstrap 1% duty cycle pulse voltage,,-0.4,67,V,conflict,CH32V007DS0.PDF:en(p.39)+!CH32V007DS0.PDF:zh(max=70),CH32V007DS0.PDF
+CH32M007;CH32V007,V_B_S,Voltage difference between high-side bootstrap power supply and floating ground,,-0.4,17,V,conflict,CH32V007DS0.PDF:en(p.39)+!CH32V007DS0.PDF:zh(max=18),CH32V007DS0.PDF
 CH32M007;CH32V007,V_CC12V,Power supply voltage of low-side driver and low-voltage regulator,CH32M007K8U7 CH32M007G8R6,-0.4,18,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
 CH32M007;CH32V007,V_DD,External main supply voltage (V_DD),CH32V007,-0.3,5.5,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
 CH32M007;CH32V007,V_DD,Output voltage of internal low-voltage regulator,CH32M007K8U7 CH32M007G8R6,-0.3,5.5,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
@@ -60,13 +60,13 @@ CH32M007;CH32V007,V_ESD(HBM),Electrostatic discharge voltage (HBM) of,CH32M007,2
 CH32M007;CH32V007,V_HO,Output voltage of high-side driver,CH32M007E8,-0.4,VHV+0.4,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
 CH32M007;CH32V007,V_HO,Output voltage of high-side driver,CH32M007K8U7 CH32M007G8R6,VS-0.4,VB+0.4,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
 CH32M007;CH32V007,V_HREG,Input power supply voltage of internal voltage regulator,CH32M007E8U7,-0.4,28,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
-CH32M007;CH32V007,V_HV,Input power supply voltage of internal high voltage regulator,CH32M007K8U7 CH32M007G8R6,-0.4,56,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
+CH32M007;CH32V007,V_HV,Input power supply voltage of internal high voltage regulator,CH32M007K8U7 CH32M007G8R6,-0.4,56,V,conflict,CH32V007DS0.PDF:en(p.38)+!CH32V007DS0.PDF:zh(max=58),CH32V007DS0.PDF
 CH32M007;CH32V007,V_HV,Power supply voltage of high voltage,CH32M007E8,-0.4,28,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.38),CH32V007DS0.PDF
 CH32M007;CH32V007,V_IN,Input voltage on the I/O pin,,VSS-0.3,VDD+0.3,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
 CH32M007;CH32V007,V_LO,Output voltage of low-side driver,CH32M007E8,-0.4,VHV+0.4,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
 CH32M007;CH32V007,V_LO,Output voltage of low-side driver,CH32M007K8U7 CH32M007G8R6,-0.4,VCC12V+0.4,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
-CH32M007;CH32V007,V_S,High-side floating ground voltage,,-1.5,52,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
-CH32M007;CH32V007,V_SPEAK,High-side suspended 1% duty cycle pulse voltage,,-4.0,56,V,confirmed,CH32V007DS0.PDF:zh(p.29)+CH32V007DS0.PDF:en(p.39),CH32V007DS0.PDF
+CH32M007;CH32V007,V_S,High-side floating ground voltage,,-1.5,52,V,conflict,CH32V007DS0.PDF:en(p.39)+!CH32V007DS0.PDF:zh(max=56),CH32V007DS0.PDF
+CH32M007;CH32V007,V_SPEAK,High-side suspended 1% duty cycle pulse voltage,,-4.0,56,V,conflict,CH32V007DS0.PDF:en(p.39)+!CH32V007DS0.PDF:zh(max=60),CH32V007DS0.PDF
 CH32M030,I_AVVB,V_B built-in diode continuous output current,,,7,mA,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
 CH32M030,I_GND,Total current (outflow current) of all GND common ground pins,,,200,mA,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
 CH32M030,I_INJ(PIN),Sink current on other pins,,,+/-4,mA,confirmed,CH32M030DS0.PDF:zh(p.24)+CH32M030DS0.PDF:en(p.30),CH32M030DS0.PDF
